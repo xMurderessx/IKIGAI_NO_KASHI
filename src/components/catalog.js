@@ -2,11 +2,12 @@ import { mangas as books } from '../data/catalog.js';
 import { renderExtras } from './extras.js';
 import { normalize } from '../utils/cart.js';
 export const dimensions=[[700,1000],[270,420],[1200,1600],[692,1024]];
-const defaultImages=books.map((_,i)=>[240,480,800].map(w=>`./img/optimized/${i+1}-${w}.webp`));
+const defaultImages=books.map((_,i)=>['webp','avif'].flatMap(format=>[240,480,800].map(w=>`./img/optimized/${i+1}-${w}.${format}`)));
 export function cover(i,hero=false,images=defaultImages){
  const [small,medium,large]=images[i];const [width,height]=dimensions[i];
- const srcset=`${small} 240w, ${medium} ${Math.min(480,width)}w${width>480?', '+large+' '+Math.min(800,width)+'w':''}`;
- return `<img class="cover" src="${medium}" srcset="${srcset}" sizes="${hero?'(min-width:1100px) 408px, (min-width:640px) 38vw, 47vw':'(min-width:640px) 220px, 34vw'}" width="${width}" height="${height}" loading="${hero?'eager':'lazy'}" ${hero?'fetchpriority="high"':''} decoding="async" alt="Portada de ${books[i][0]}">`;
+ const set=([s,m,l])=>`${s} 240w, ${m} ${Math.min(480,width)}w${width>480?', '+l+' '+Math.min(800,width)+'w':''}`;
+ const sizes=hero?'(min-width:1100px) 408px, (min-width:640px) 38vw, 47vw':'(min-width:640px) 220px, 34vw';
+ return `<picture class="cover-picture">${images[i].length>3?`<source type="image/avif" srcset="${set(images[i].slice(3))}" sizes="${sizes}">`:''}<img class="cover" src="${medium}" srcset="${set([small,medium,large])}" sizes="${sizes}" width="${width}" height="${height}" loading="${hero?'eager':'lazy'}" ${hero?'fetchpriority="high"':''} decoding="async" alt="Portada de ${books[i][0]}"></picture>`;
 }
 function card(i,hero,images){
  const [name,author,tags]=books[i];

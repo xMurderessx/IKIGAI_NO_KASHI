@@ -9,5 +9,6 @@ for(const n of [1,2,3,4]){
   for(const width of [240,480,800]){
     // Las variantes de pantalla usan calidad alta; el original sin pérdida se conserva arriba.
     await sharp(source).resize({width,withoutEnlargement:true}).webp({quality:95,smartSubsample:true,effort:6}).toFile(`img/optimized/${n}-${width}.webp`);
+    await sharp(source).resize({width,withoutEnlargement:true}).avif({quality:65,effort:6}).toFile(`img/optimized/${n}-${width}.avif`);
   }
 }

@@ -1,4 +1,6 @@
 import { readContext, writeContext } from './src/utils/catalog-context.js';
+import { initTheme } from './src/services/theme.js';
+import { trapDialogFocus } from './src/components/dialog.js';
 import { cover as productCover, renderCatalog } from './src/components/catalog.js';
 import { sanitizeCart, normalize, totalCents } from './src/utils/cart.js';
 import { auth, supabase } from './src/services/supabase.js';
@@ -22,7 +24,10 @@ const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const cover240=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-240.webp`, import.meta.url).href)
 const cover480=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-480.webp`, import.meta.url).href)
 const cover800=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-800.webp`, import.meta.url).href)
-const images=cover240.map((_,i)=>[cover240[i],cover480[i],cover800[i]]);
+const avif240=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-240.avif`, import.meta.url).href);
+const avif480=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-480.avif`, import.meta.url).href);
+const avif800=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-800.avif`, import.meta.url).href);
+const images=cover240.map((_,i)=>[cover240[i],cover480[i],cover800[i],avif240[i],avif480[i],avif800[i]]);
 const cover=i=>productCover(i,false,images);
 function render(){
  if(!isCatalog)return;
@@ -94,14 +99,8 @@ function closePanel(){
 $('#close').onclick=closePanel;
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
 modal.addEventListener('cancel',e=>{e.preventDefault();closePanel()});
-// El ciclo explícito evita que Tab salga del panel hacia la barra del navegador.
-modal.addEventListener('keydown',e=>{
- if(e.key!=='Tab')return;
- const controls=[...modal.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length);
- const first=controls[0],last=controls.at(-1);
- if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}
- else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
-});
+trapDialogFocus(modal);
+initTheme();
 
 function restoreRoute(){
  const route=location.hash.slice(1);if(!route||route==='main'||route==='contacto'){ownsPanelEntry=false;if(modal.open)closeVisual();if(isCatalog){const next=new URLSearchParams(location.search).get('seccion')||'catalogo';if(next!==section){section=next;genre=search.value='';render()}}return}
@@ -129,7 +128,7 @@ function productTarget(i,mode){
 let purchaseIndex=-1, adding=false;
 function quantityMarkup(i){
  const available=Math.max(0,99-qty[i]);
- return `<div class="purchase-selection"><p>Precio unitario: ${books[i][3]} Bs</p><label for="quantity">Cantidad</label><div class="quantity-controls"><button type="button" onclick="stepQuantity(-1)" aria-label="Reducir cantidad">−</button><input id="quantity" type="number" inputmode="numeric" min="1" max="${available||1}" step="1" value="1" ${available?'':'disabled'}><button type="button" onclick="stepQuantity(1)" aria-label="Aumentar cantidad">+</button></div><p id="selection-subtotal" aria-live="polite"></p><p id="purchase-error" class="field-error" role="alert"></p><button id="add-product" onclick="addProduct(${i})" ${available?'':'disabled'}>Añadir al carrito</button></div>`;
+ return `<div class="purchase-selection"><p>Precio unitario: ${books[i][3]} Bs</p><p class="availability">${available?'Disponible para pedido de prueba':'Límite de selección alcanzado'}</p><label for="quantity">Cantidad</label><div class="quantity-controls"><button type="button" onclick="stepQuantity(-1)" aria-label="Reducir cantidad">−</button><input id="quantity" type="number" inputmode="numeric" min="1" max="${available||1}" step="1" value="1" ${available?'':'disabled'}><button type="button" onclick="stepQuantity(1)" aria-label="Aumentar cantidad">+</button></div><p id="selection-subtotal" aria-live="polite"></p><p id="purchase-error" class="field-error" role="alert"></p><button id="add-product" onclick="addProduct(${i})" ${available?'':'disabled'}>Añadir al carrito</button></div>`;
 }
 function bindQuantity(i,focus=false){
  purchaseIndex=i;adding=false;$('#quantity').oninput=()=>updateSelection();updateSelection();
@@ -222,7 +221,7 @@ async function profile(){
  }catch{show('<h2>No se pudo cargar la cuenta</h2><p>Comprueba la conexión e inténtalo de nuevo.</p><button onclick="profile()">Reintentar</button>','perfil')}
 }
 function info(i){if(i===0||i===3){location.assign(base+'sobre-nosotros.html'+(i===3?'#contacto':''));return}show(pages[i].map((t,j)=>j?'<p>'+t+'</p>':'<h2>'+t+'</h2>').join(''),`info/${i}`)}
-function menu(){show('<h2>Menú</h2><nav class="main-menu" aria-label="Menú principal">'+[['postres.html','Postres'],['lectura.html','Mangas / Lectura'],['gorros.html','Gorros'],['sobre-nosotros.html','Sobre nosotros']].map(([file,label])=>'<a href="'+base+file+'" '+(location.pathname.endsWith(file)?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>','menu')}
+function menu(){show('<h2>Menú</h2><nav class="main-menu" aria-label="Menú principal">'+[['postres.html','Postres'],['lectura.html','Mangas / Lectura'],['gorros.html','Gorros'],['sobre-nosotros.html','Sobre nosotros']].map(([file,label])=>'<a href="'+base+file+'" '+(location.pathname.endsWith(file)?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav><button class="theme-toggle" data-theme-toggle data-theme-text aria-pressed="false">Modo oscuro</button>','menu')}
 
 function requestOffer(kind,i){writeContext('ikigai-offer',{kind,index:i});const offer=(kind==='combos'?combos:promotions)[i];if(!offer)return;if(category!==0||section!==kind)selectCategory(0,kind,false);show('<h2>'+offer.name+'</h2><p>'+offer.description+'</p><p>Esta oferta requiere confirmar precio y disponibilidad. Actualmente no hay un canal de pedidos activo. No se ha enviado ninguna solicitud.</p><button onclick="goHome()">Volver a las ofertas</button>',`solicitud/${kind}/${i}`)}
 function demoHistory(){let orders=[];try{orders=JSON.parse(localStorage.getItem('ikigai-demo-orders')||'[]');if(!Array.isArray(orders))orders=[]}catch{}show('<h2>Pedidos de prueba</h2><p>Registros locales de este navegador. Sin cobros ni envíos.</p>'+(orders.length?orders.slice().reverse().map(o=>'<div class="cart-item"><p>'+escapeHTML(o.id)+' · '+escapeHTML(o.total)+' Bs</p><p>'+escapeHTML(o.created_at)+'</p></div>').join(''):'<p>No hay pedidos de prueba.</p>'),'pedidos-prueba')}

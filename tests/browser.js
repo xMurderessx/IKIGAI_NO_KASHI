@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { verifyUX } from './ux-flows.js';
+import { verifyMedia } from './media-browser.js';
 import { mkdir,writeFile } from 'node:fs/promises';
 const base=process.env.TEST_URL||'http://127.0.0.1:5173/IKIGAI_NO_KASHI/';
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),headless:true});
@@ -10,7 +11,7 @@ const sizes=process.env.TEST_WIDTHS?allSizes.filter(([w])=>process.env.TEST_WIDT
 const results=[];await mkdir('test-results/multipagina',{recursive:true});
 async function close(p){await p.getByRole('button',{name:'Cerrar',exact:true}).click();await expect(p.locator('dialog')).not.toBeVisible()}
 async function menu(p,label){await p.getByRole('button',{name:'Menú',exact:true}).click();await p.getByRole('navigation',{name:'Menú principal'}).getByRole('link',{name:label,exact:true}).click()}
-async function layout(p,name,w,h){await p.waitForLoadState('load');await expect.poll(()=>p.evaluate(()=>getComputedStyle(document.body).margin)).toBe('0px');await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(async i=>{i.loading='eager';try{await i.decode()}catch{}}))});await expect.poll(()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),{message:name}).toBe(true);await p.screenshot({path:`test-results/multipagina/${name}-${w}.png`,fullPage:true});}
+async function layout(p,name,w,h){await p.waitForLoadState('load');await expect.poll(()=>p.evaluate(()=>getComputedStyle(document.body).margin)).toBe('0px');await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(async i=>{i.loading='eager';try{await i.decode()}catch{}}))});await expect.poll(()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),{message:name}).toBe(true);if(name==='lectura'){const info=await p.locator('.hero .info').boundingBox(),cover=await p.locator('.hero img').boundingBox(),hero=await p.locator('.hero').boundingBox();assert.ok(cover.x>=info.x+info.width-1&&Math.abs(cover.y-hero.y)<2,'Recomendado: portada a la derecha y en la misma fila');for(const card of w>=640?await p.locator('.grid article').all():[]){const box=await card.boundingBox(),image=await card.locator('img').boundingBox();assert.ok(image.y-box.y<50,'Popular sin filas vacías antes de la portada')}}await p.screenshot({path:`test-results/multipagina/${name}-${w}.png`,fullPage:true,animations:'disabled'});}
 try{
  for(const [width,height]of sizes){
   const c=await browser.newContext({viewport:{width,height}});const p=await c.newPage();const errors=[];
@@ -33,6 +34,7 @@ try{
   await p.goto(base+'gorros.html#producto/9999');await expect(p).toHaveURL(/404\.html/);await expect(p.locator('main')).toContainText('Ha ocurrido un error');await layout(p,'404',width,height);await p.getByRole('link',{name:'Volver al inicio',exact:true}).click();await expect(p.locator('.entrance-links a')).toHaveCount(3);
   const response=await p.goto(base+'ruta/inexistente.html');assert.equal(response.status(),404);await expect(p.locator('main')).toContainText('Ha ocurrido un error');await p.getByRole('link',{name:'Volver al inicio',exact:true}).click();await expect(p.locator('.entrance-links a')).toHaveCount(3);
   await verifyUX(p,{width,height,base});
+  await verifyMedia(p,{width,height,base});
   assert.deepEqual(errors,[]);results.push({width,height,status:'OK',sharedCart:130,errors});console.log(`${width}×${height}: multipágina, menú, carrito 130 Bs y 404 OK`);await c.close();
  }
  const offline=await browser.newContext({javaScriptEnabled:false});const page=await offline.newPage();await page.goto(base);await expect(page.locator('.entrance-links a')).toHaveCount(3);await page.getByRole('link',{name:'Postres',exact:true}).click();await expect(page.locator('.dessert-group')).toHaveCount(4);await offline.close();

@@ -1,0 +1,12 @@
+{
+ "version":"0.2.0",
+ "configurations":[{
+  "name":"IKIGAI: abrir web (Edge)","type":"pwa-msedge","request":"launch",
+  "url":"http://127.0.0.1:5173/IKIGAI_NO_KASHI/","webRoot":"${workspaceFolder}",
+  "preLaunchTask":"IKIGAI: iniciar Vite"
+ },{
+  "name":"IKIGAI: abrir web (Chrome)","type":"pwa-chrome","request":"launch",
+  "url":"http://127.0.0.1:5173/IKIGAI_NO_KASHI/","webRoot":"${workspaceFolder}",
+  "preLaunchTask":"IKIGAI: iniciar Vite"
+ }]
+}

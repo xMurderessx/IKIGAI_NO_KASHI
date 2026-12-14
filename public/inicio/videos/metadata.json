@@ -1,0 +1,26 @@
+{
+  "origin": "Canva, video generado para IKIGAI NO KASHI",
+  "outputs": [
+    {
+      "file": "public/inicio/videos/tokio-desktop.mp4",
+      "width": 1280,
+      "height": 720,
+      "duration": 6,
+      "fps": 24,
+      "codec": "H.264",
+      "audio": false,
+      "bytes": 842772
+    },
+    {
+      "file": "public/inicio/videos/tokio-mobile.mp4",
+      "width": 768,
+      "height": 432,
+      "duration": 6,
+      "fps": 24,
+      "codec": "H.264",
+      "audio": false,
+      "bytes": 226812
+    }
+  ],
+  "loop": "Fundido temporal de 0,5 s; bucle de 6 s sin pista de audio"
+}

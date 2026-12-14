@@ -1,0 +1,19 @@
+{
+  "width": 1440,
+  "height": 900,
+  "playback": {
+    "duration": 5.958333,
+    "source": "http://127.0.0.1:4175/IKIGAI_NO_KASHI/inicio/videos/tokio-desktop.mp4",
+    "quality": {
+      "frames": 158,
+      "dropped": 0
+    }
+  },
+  "loop": "OK",
+  "pauseResume": "OK",
+  "homeMenuSevenLinks": "OK",
+  "themePersistence": "OK",
+  "reducedMotion": "Sin descarga MP4",
+  "saveData": "Sin descarga MP4",
+  "blockedVideo": "Imagen y enlaces accesibles"
+}

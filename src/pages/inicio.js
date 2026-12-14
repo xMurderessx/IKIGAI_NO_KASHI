@@ -1,1 +1,2 @@
-// La portada no depende de JavaScript ni de servicios externos.
+// Entrada compatible con las rutas existentes.
+import './inicio/inicio.js';

@@ -11,13 +11,19 @@
     "test:browser": "node tests/browser.js",
     "audit": "node scripts/lighthouse.js",
     "optimize": "node scripts/optimize-images.js && node scripts/optimize-font.js",
-    "test:production": "node scripts/test-production.js"
+    "test:production": "node scripts/test-production.js",
+    "prepare:static": "node scripts/prepare-static.js",
+    "predev": "npm run prepare:static",
+    "prebuild": "npm run prepare:static",
+    "start": "npm run dev -- --open",
+    "test:static": "node scripts/test-static.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",
+    "esbuild": "^0.25.12",
     "lighthouse": "^13.8.0",
     "sharp": "^0.35.6",
     "subset-font": "^2.10.0",

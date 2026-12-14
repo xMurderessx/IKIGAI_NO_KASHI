@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "mode": "http",
+      "width": 390,
+      "content": "OK",
+      "homeMenu": "OK",
+      "theme": "OK",
+      "sharedTotal": 130,
+      "errors": []
+    },
+    {
+      "mode": "http",
+      "width": 1440,
+      "content": "OK",
+      "homeMenu": "OK",
+      "theme": "OK",
+      "sharedTotal": 130,
+      "errors": []
+    },
+    {
+      "mode": "file",
+      "width": 390,
+      "content": "OK",
+      "homeMenu": "OK",
+      "theme": "OK",
+      "sharedTotal": 130,
+      "errors": []
+    },
+    {
+      "mode": "file",
+      "width": 1440,
+      "content": "OK",
+      "homeMenu": "OK",
+      "theme": "OK",
+      "sharedTotal": 130,
+      "errors": []
+    }
+  ],
+  "noJS": "HTML reales visibles sin JavaScript"
+}

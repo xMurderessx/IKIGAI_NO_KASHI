@@ -1,0 +1,74 @@
+﻿{
+  "schema_version": 1,
+  "blueprint": {
+    "id": "generic",
+    "revision": "eb3579efe49e8db0de21d7fd",
+    "selection_reason": "Escena ficticia de ambiente sin producto ni presentador; se conserva una sola toma de la calle para fondo de portada."
+  },
+  "brief": {
+    "objective": "Crear un fondo de portada anime original, silencioso y en bucle, con centro oscuro para IKIGAI NO KASHI.",
+    "audience": "Visitantes de una tienda universitaria de manga, postres japoneses y gorros.",
+    "placement": "Fondo a pantalla completa de una página web móvil y de escritorio.",
+    "subject": "Una calle tradicional ficticia de Tokio por la noche, lluvia, pétalos de sakura, faroles rojos, vapor y reflejos sobre pavimento mojado.",
+    "verified_claims": [],
+    "call_to_action": "Ninguna dentro del video; los enlaces Lecturas, Postres y Gorros se añaden mediante HTML."
+  },
+  "output": {
+    "engine": "h3max",
+    "aspect_ratio": "16:9",
+    "duration_seconds": 6,
+    "resolution": "768p"
+  },
+  "visual_direction": {
+    "style": "anime",
+    "setting": "Una sola calle tradicional de Tokio de noche, dibujada en anime. Tiendas y faroles rojos en los márgenes, centro muy oscuro y vacío. Pavimento mojado y profundidad hacia un callejón oscuro.",
+    "look": "Dibujo anime japonés original, negros profundos, rojos oscuros, burdeos y pequeños reflejos cálidos. Faroles pintados iluminan delicadamente los laterales. Ambiente tranquilo y nostálgico.",
+    "concept": "Tranquilidad nocturna, faroles rojos a los lados y centro negro para la interfaz.",
+    "continuity": "Misma calle y encuadre, iluminación estable, movimiento cíclico sin cortes."
+  },
+  "storyboard": [
+    {
+      "framing": "Plano general de la misma calle nocturna en anime, centro oscuro despejado y tiendas a los lados.",
+      "action": "Lluvia suave y natural. Pétalos de sakura desplazándose lentamente. Faroles japoneses moviéndose ligeramente con el viento. Reflejos animados sobre el suelo mojado. Vapor procedente de establecimientos de comida japonesa.",
+      "camera_movement": "Movimiento cíclico mínimo, muy lento, que regresa exactamente al encuadre inicial para un bucle continuo.",
+      "lighting": "Faroles de color rojo oscuro y burdeos pintados, luz cálida tenue sobre el pavimento mojado; centro casi negro.",
+      "dialogue": "",
+      "id": "night-loop",
+      "start_ms": 0,
+      "end_ms": 6000,
+      "intention": "Calidez y nostalgia tranquila",
+      "reference_ids": [
+        "tokyo-alley"
+      ],
+      "transition": "cut"
+    }
+  ],
+  "reference_images": [
+    {
+      "id": "tokyo-alley",
+      "role": "scene",
+      "source": {
+        "kind": "generate",
+        "image_prompt": "Calle tradicional de Tokio de noche en ilustración anime original, sin personas ni personajes, faroles rojos tenues a los lados, tiendas y arquitectura japonesa, pavimento mojado con reflejos cálidos. Centro oscuro, vacío y limpio para superponer una interfaz blanca. Paleta negro, burdeos y pequeñas luces cálidas; sin texto ni logotipos."
+      },
+      "subject_kind": "fictional",
+      "description": "Calle tradicional de Tokio de noche en ilustración anime original, sin personas ni personajes, faroles rojos tenues a los lados, tiendas y arquitectura japonesa, pavimento mojado con reflejos cálidos. Centro oscuro, vacío y limpio para superponer una interfaz blanca. Paleta negro, burdeos y pequeñas luces cálidas; sin texto ni logotipos.",
+      "preserve_details": [
+        "Calle vacía, centro oscuro, faroles laterales, pavimento húmedo"
+      ]
+    }
+  ],
+  "audio": {
+    "mode": "none",
+    "music": "Ninguna música. Silencio total.",
+    "ambience": "Sin sonido."
+  },
+  "constraints": [
+    "Sin personas, personajes reconocibles, logotipos, subtítulos ni marcas de agua. Carteles luminosos abstractos sin letras.",
+    "Una sola toma continua y silenciosa. Extremos compatibles para bucle sin corte brusco."
+  ],
+  "assumptions": [
+    "El logotipo y los botones se superponen en HTML; no forman parte del video.",
+    "Formato libre: no se usa hero-showcase porque el sujeto es una calle ficticia y no un producto."
+  ]
+}

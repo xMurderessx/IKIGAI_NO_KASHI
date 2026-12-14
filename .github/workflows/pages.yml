@@ -26,6 +26,9 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - run: npx playwright install --with-deps chromium
+      - run: npm run test:static
+        env:
+          BROWSER_CHANNEL: chromium
       - run: npm run test:production
         env:
           BROWSER_CHANNEL: chromium

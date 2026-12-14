@@ -1,7 +1,9 @@
 import { hats, extras, dessertGroups, drinkGroups, promotions, combos } from '../data/extras.js';
 import { normalize } from '../utils/cart.js';
+import {photoCredits,drinkPhotos} from '../data/photo-credits.js';
 export const extraImage=(p,images={})=>images[`${p.category==='gorros'?'gorros':'postres'}/${p.image}.webp`]||`./img/${p.category==='gorros'?'gorros':'postres'}/${p.image}.webp`;
-export const extraCover=(p,images)=>`<img src="${extraImage(p,images)}" alt="${p.name}" width="300" height="300" loading="lazy" class="shop-image">`;
+export const photoCredit=p=>{const c=photoCredits[p.image];return c?`<small class="photo-credit">Fotografía de referencia: <a href="${c.source}" target="_blank" rel="noopener noreferrer">${c.author}</a> · ${c.licenseURL?`<a href="${c.licenseURL}" target="_blank" rel="noopener noreferrer">${c.license}</a>`:c.license}. Redimensionada a WebP.</small>`:''};
+export const extraCover=(p,images)=>`<img src="${extraImage(p,images)}" alt="${p.name==='Taiyaki de matcha'?'Ilustración de referencia de taiyaki':p.name}" width="300" height="300" loading="lazy" class="shop-image">${p.name==='Taiyaki de matcha'?'<small class="photo-credit">Imagen ilustrativa</small>':photoCredit(p)}`;
 const groupImage=(g,images)=>extraCover({...g,category:'postres'},images);
 function productCard(p,images){const index=4+extras.indexOf(p);
  if(p.category==='gorros')return `<article class="hat-card"><div class="hat-photo">${extraCover(p,images)}</div><div class="hat-info"><h3>${p.name}</h3><p>${p.variant}</p><p class="hat-price"><span>Precio: </span><strong>${p.price} Bs</strong></p><div class="hat-actions"><button onclick="detail(${index})" aria-label="Información ${p.name}">Información</button><button onclick="buy(${index})" aria-label="Comprar ${p.name}">Comprar</button></div></div></article>`;
@@ -22,5 +24,6 @@ export function renderExtras({category,query='',section='catalogo',extraImages:i
  }
  const group=[...dessertGroups,...drinkGroups].find(g=>g.id===section);
  const items=extras.filter(p=>p.category==='postres'&&p.group===section);
- return {count:items.length,html:tabs+`<h2 class="dessert-title">${group?.name||'Postres'}</h2><button class="shop-back" onclick="openDesserts('${drinkGroups.includes(group)?'bebidas':'catalogo'}')">← Volver ${drinkGroups.includes(group)?'a Bebidas':'al catálogo'}</button><div class="sweets-grid">`+(items.map(p=>productCard(p,images)).join('')||'<div class="notice"><p>Consulta la disponibilidad de estas bebidas en Contacto.</p><button onclick="info(3)">Contacto</button></div>')+'</div>'};
+ const beverage=drinkPhotos[section]?{name:group.name,image:drinkPhotos[section],category:'postres'}:null;
+ return {count:items.length,html:tabs+`<h2 class="dessert-title">${group?.name||'Postres'}</h2><button class="shop-back" onclick="openDesserts('${drinkGroups.includes(group)?'bebidas':'catalogo'}')">← Volver ${drinkGroups.includes(group)?'a Bebidas':'al catálogo'}</button>`+(beverage?`<figure class="beverage-photo">${extraCover(beverage,images)}<figcaption>Imagen de referencia de ${group.name.toLowerCase()}. Precios y disponibilidad por confirmar.</figcaption></figure>`:'')+'<div class="sweets-grid">'+(items.map(p=>productCard(p,images)).join('')||'<div class="notice"><p>La carta de bebidas todavía no tiene precios confirmados.</p><button onclick="info(3)">Contacto</button></div>')+'</div>'};
 }

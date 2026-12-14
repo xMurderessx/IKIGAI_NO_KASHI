@@ -1,0 +1,2 @@
+# Copias generadas: el SDK contiene espacios literales dentro de cadenas JavaScript.
+public/runtime/*.js -whitespace linguist-generated=true

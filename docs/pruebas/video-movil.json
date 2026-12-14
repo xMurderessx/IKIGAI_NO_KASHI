@@ -1,0 +1,19 @@
+{
+  "width": 390,
+  "height": 844,
+  "playback": {
+    "duration": 5.958333,
+    "source": "http://127.0.0.1:4175/IKIGAI_NO_KASHI/inicio/videos/tokio-mobile.mp4",
+    "quality": {
+      "frames": 149,
+      "dropped": 0
+    }
+  },
+  "loop": "OK",
+  "pauseResume": "OK",
+  "homeMenuSevenLinks": "OK",
+  "themePersistence": "OK",
+  "reducedMotion": "Sin descarga MP4",
+  "saveData": "Sin descarga MP4",
+  "blockedVideo": "Imagen y enlaces accesibles"
+}

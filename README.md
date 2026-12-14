@@ -1,5 +1,7 @@
 # IKIGAI NO KASHI
 
+**Actualización de arranque, video y tema:** [informe actual](docs/ARRANQUE-VIDEO-TEMA.md). Los seis HTML ahora incluyen contenido real y funcionan también sin el procesamiento de Vite; se mantiene Vite para desarrollo y GitHub Pages.
+
 Última revisión de botones, navegación y composición: [informe y tabla de comprobaciones](docs/AJUSTES-VISUALES-UX.md), con [capturas finales de móvil y PC](docs/capturas/ajustes-ux/).
 
 **Arquitectura actual multipágina:** index.html es la entrada; lectura.html, postres.html y gorros.html son catálogos independientes. El menú enlaza a esos archivos y a sobre-nosotros.html. 404.html es la página de error. Consulta [el informe actualizado](docs/MULTIPAGINA.md); las referencias a rutas hash de los informes anteriores son históricas.
@@ -17,7 +19,19 @@ npm install
 npm run dev
 ```
 
-Abre la dirección indicada por Vite. En PowerShell, si la política de scripts impide ejecutar npm, usa `npm.cmd`. Ahora se necesita el servidor; no abrir index.html mediante doble clic.
+Abre la dirección indicada por Vite. En PowerShell, si la política de scripts impide ejecutar npm, usa `npm.cmd`.
+
+En VS Code, después de `npm ci`, presiona **F5** y selecciona **IKIGAI: abrir web (Edge)** o **Chrome**. La tarea local inicia Vite en 5173. También puedes usar **Terminal → Ejecutar tarea → IKIGAI: iniciar Vite**, o `npm start` para abrir el navegador. Si ya hay otro servidor en 5173, detenlo con Ctrl+C antes de iniciar la tarea.
+
+Los HTML fuente se pueden abrir con Live Server o directamente para consultar el catálogo y usar el modo de demostración. La apertura `file://` y el carrito entre archivos se comprobaron en Edge; el comportamiento de almacenamiento de archivos locales depende del navegador. Para la presentación y la conexión con Supabase se recomienda HTTP mediante Vite.
+
+`npm run prepare:static` actualiza las regiones HTML marcadas y las copias clásicas de `public/runtime/` a partir de los mismos componentes. Se ejecuta automáticamente antes de `dev` y `build`. Después de modificar componentes, datos o JavaScript, ejecútalo antes de probar sin Vite. No edites a mano los bundles generados.
+
+Cada apartado tiene su controlador, estilo y acceso a datos en `src/pages/inicio/`, `src/pages/lecturas/`, `src/pages/postres/` y `src/pages/gorras/`. Las entradas anteriores siguen como enlaces de compatibilidad; las URL HTML no cambian. Los componentes y servicios compartidos permanecen en `src/components/`, `src/services/` y `src/utils/`.
+
+El video está en `public/inicio/videos/`, con imágenes WebP en `public/inicio/img/`. Para volver a codificar el original se utiliza `node scripts/render-video.js ruta/al/original.mp4`, indicando `FFMPEG_PATH` si ffmpeg está instalado en otra ubicación. El sitio publicado usa los MP4 incluidos y no necesita ffmpeg ni Canva durante la navegación.
+
+`npm run test:static` comprueba los HTML por HTTP sin Vite y por `file://`, además del carrito y el tema. El workflow ejecuta estas pruebas antes de publicar.
 
 ```sh
 npm test
