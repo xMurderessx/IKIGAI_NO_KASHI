@@ -8,8 +8,13 @@ import { extraCover } from './src/components/extras.js';
 const shopFiles=import.meta.glob('./img/{gorros,postres}/*.webp',{eager:true,query:'?url',import:'default'});
 const shopImages=Object.fromEntries(Object.entries(shopFiles).map(([file,url])=>[file.replace('./img/',''),url]));
 const $=s=>document.querySelector(s)
-const modal=$('dialog'), panel=$('#panel'), search=$('#search')
-let category=1, genre='', section='catalogo'
+const modal=$('dialog'), panel=$('#panel'), search=$('#search')||document.createElement('input')
+const pageCategory=Number(document.body.dataset.catalog??1);
+const isCatalog=document.body.hasAttribute('data-catalog');
+const sectionFiles=['postres.html','lectura.html','gorros.html'];
+const base=import.meta.env.BASE_URL;
+const currentSection=new URLSearchParams(location.search).get('seccion')||'catalogo';
+let category=pageCategory, genre='', section=currentSection
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const cover240=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-240.webp`, import.meta.url).href)
 const cover480=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-480.webp`, import.meta.url).href)
@@ -17,6 +22,7 @@ const cover800=[1,2,3,4].map(n=>new URL(`./img/optimized/${n}-800.webp`, import.
 const images=cover240.map((_,i)=>[cover240[i],cover480[i],cover800[i]]);
 const cover=i=>productCover(i,false,images);
 function render(){
+ if(!isCatalog)return;
  const result=renderCatalog({category,query:search.value,genre,images,section,extraImages:shopImages});
  document.body.dataset.category=['postres','mangas','gorros'][category];
  $('#clear-search').hidden=!search.value;
@@ -25,17 +31,18 @@ function render(){
 }
 const categoryButtons=[...document.querySelectorAll('nav[aria-label="Categorías"] button')];
 function selectCategory(i,nextSection='catalogo',push=true){
+ if(!isCatalog||i!==pageCategory){location.assign(base+sectionFiles[i]+(i===0&&nextSection!=='catalogo'?'?seccion='+encodeURIComponent(nextSection):''));return;} 
  const changed=category!==i||section!==nextSection;
  category=i;section=nextSection;if(changed)genre=search.value='';
  categoryButtons.forEach((button,index)=>{button.classList.toggle('active',index===i);button.setAttribute('aria-pressed',String(index===i))});
- const route=['postres','mangas','gorros'][i]+(i===0&&section!=='catalogo'?'/'+section:'');
- if(push&&location.hash!=='#'+route)history.pushState(null,'','#'+route);
+ const target=location.pathname+(i===0&&section!=='catalogo'?'?seccion='+encodeURIComponent(section):'');
+ if(push&&location.pathname+location.search+location.hash!==target)history.pushState(null,'',target);
  modal.close();render();
 }
 categoryButtons.forEach((button,i)=>button.onclick=()=>{genre=search.value='';selectCategory(i)});
 function openDesserts(nextSection){selectCategory(0,nextSection)}
 search.oninput=render
-$('#clear-search').onclick=()=>{search.value='';render();search.focus()}
+if($('#clear-search'))$('#clear-search').onclick=()=>{search.value='';render();search.focus()}
 function resetFilters(){search.value='';genre='';render()}
 // Las rutas hash funcionan al recargar en Pages y permiten Atrás/Adelante.
 function show(html,route='aviso'){
@@ -44,12 +51,13 @@ function show(html,route='aviso'){
  if(!modal.open)modal.showModal();modal.scrollTop=0;$('#menu-toggle').setAttribute('aria-expanded',String(route==='menu'));
  heading?.focus({preventScroll:true});
 }
-function closePanel(){selectCategory(category,section);$('#menu-toggle').focus()}
+function closePanel(){if(isCatalog)selectCategory(category,section);else{history.replaceState(null,'',location.pathname+location.search);modal.close()}$('#menu-toggle').focus()}
 $('#close').onclick=closePanel
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
 modal.addEventListener('cancel',e=>{e.preventDefault();closePanel()})
 modal.addEventListener('close',()=>$('#menu-toggle').setAttribute('aria-expanded','false'))
 function restoreRoute(){
- const route=location.hash.slice(1);if(!route||route==='main'){modal.close();return}
+ const route=location.hash.slice(1);if(!route||route==='main'||route==='contacto'){modal.close();if(isCatalog){section=new URLSearchParams(location.search).get('seccion')||'catalogo';render()}return}
  if(/^(postres|mangas|gorros)(\/[-a-z]+)?$/.test(route)){const [name,child]=route.split('/');return selectCategory(['postres','mangas','gorros'].indexOf(name),child||'catalogo',false)}
  if(/^producto\/\d+$/.test(route)){const i=Number(route.split('/')[1]);if(books[i])return detail(i)}
  if(/^info\/[0-3]$/.test(route))return info(Number(route.split('/')[1]));
@@ -60,13 +68,14 @@ function restoreRoute(){
  if(/^solicitud\/(combos|promociones)\/[0-3]$/.test(route)){const [,kind,index]=route.split('/');return requestOffer(kind,Number(index))}
  if(route==='confirmacion'){show('<h2>Pedido de prueba</h2><p>Consulta el historial de pedidos de prueba para ver la confirmación guardada.</p><button onclick="demoHistory()">Pedidos de prueba</button>','confirmacion');return}
  if(route==='password')return;
- show('<h2>Página no encontrada</h2><p>Esta sección no está disponible.</p><button onclick="goHome()">Volver al inicio</button>','error');
+ location.replace(base+'404.html');
 }
 window.addEventListener('popstate',restoreRoute)
 function detail(i){
- if(!Number.isInteger(i)||!books[i])return;
+ if(!Number.isInteger(i)||!books[i]){location.assign(base+'404.html');return;}
  const [name,author,tags,price,summary]=books[i]
- if(i>=4){const p=extras[i-4];if(category!==(p.category==='gorros'?2:0)){selectCategory(p.category==='gorros'?2:0,p.group,false)}}
+ const targetCategory=i<4?1:extras[i-4].category==='gorros'?2:0;
+ if(!isCatalog||pageCategory!==targetCategory){location.assign(base+sectionFiles[targetCategory]+'#producto/'+i);return;}
  show(`<h2>${name}</h2>${i<4?cover(i):extraCover(extras[i-4],shopImages)}<p>${author?author+' · ':''}${tags}</p><h3>${i<4?'Sinopsis y detalles':'Descripción'}</h3><p>${summary}</p><p>Disponibilidad: modo de prueba, inventario real pendiente.</p><label>Cantidad<input id="quantity" type="number" inputmode="numeric" min="1" max="99" step="1" value="1"></label><button onclick="addProduct(${i})">Añadir al carrito · ${price} Bs</button>`,`producto/${i}`)
 }
 function addProduct(i){
@@ -92,7 +101,7 @@ function cart(){
  const total=totalCents(books.map(b=>b[3]),qty)/100
  show('<h2>Carrito de compras</h2>'+books.map((b,i)=>qty[i]?`<div class="cart-item"><h3>${b[0]}</h3><p>${b[3]} Bs × ${qty[i]} = ${b[3]*qty[i]} Bs</p><div class="quantity-controls"><button aria-label="Disminuir ${b[0]}" onclick="change(${i},-1)">−</button><span aria-label="Cantidad">${qty[i]}</span><button aria-label="Aumentar ${b[0]}" onclick="change(${i},1)" ${qty[i]>=99?'disabled':''}>+</button><button aria-label="Eliminar ${b[0]}" onclick="change(${i},-${qty[i]})">Eliminar</button></div></div>`:'').join('')+(total?`<h3>Total · ${total} Bs</h3><button onclick="checkout()">Comprar (simulación)</button>`:'<p>Tu carrito está vacío.</p>')+'<button onclick="goHome()">Continuar comprando</button>','carrito')
 }
-function goHome(){selectCategory(category,section);search.focus()}
+function goHome(){closePanel();search.focus()}
 function checkout(){
  if(!qty.some(Boolean))return cart();
  let draft={};try{draft=JSON.parse(sessionStorage.getItem('ikigai-checkout')||'{}')||{}}catch{}
@@ -112,8 +121,9 @@ async function profile(){
   $('#profile-form').onsubmit=async e=>{e.preventDefault();try{const {error}=await supabase.auth.updateUser({data:{name:new FormData(e.target).get('name')}});if(error)throw error;$('#feedback').textContent='Perfil actualizado.'}catch(error){if($('#feedback'))$('#feedback').textContent=error.message}};
  }catch{show('<h2>No se pudo cargar la cuenta</h2><p>Comprueba la conexión e inténtalo de nuevo.</p><button onclick="profile()">Reintentar</button>','perfil')}
 }
-function info(i){show(pages[i].map((t,j)=>j?'<p>'+t+'</p>':'<h2>'+t+'</h2>').join(''),`info/${i}`)}
-function menu(){show('<h2>Menú</h2><button onclick="selectCategory(0)">Postres</button><button onclick="selectCategory(1)">Mangas</button><button onclick="selectCategory(2)">Gorros</button><button onclick="cart()">Carrito</button><button onclick="profile()">Mi cuenta</button><button onclick="demoHistory()">Pedidos de prueba</button>'+pages.map((p,i)=>`<button onclick="info(${i})">${p[0]}</button>`).join(''),'menu')}
+function info(i){if(i===0||i===3){location.assign(base+'sobre-nosotros.html'+(i===3?'#contacto':''));return}show(pages[i].map((t,j)=>j?'<p>'+t+'</p>':'<h2>'+t+'</h2>').join(''),`info/${i}`)}
+function menu(){show('<h2>Menú</h2><nav class="main-menu" aria-label="Menú principal">'+[['postres.html','Postres'],['lectura.html','Mangas / Lectura'],['gorros.html','Gorros'],['sobre-nosotros.html','Sobre nosotros']].map(([file,label])=>'<a href="'+base+file+'" '+(location.pathname.endsWith(file)?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>','menu')}
+
 function requestOffer(kind,i){const offer=(kind==='combos'?combos:promotions)[i];if(!offer)return;if(category!==0||section!==kind)selectCategory(0,kind,false);show('<h2>'+offer.name+'</h2><p>'+offer.description+'</p><p>El prototipo no especifica un precio para esta opción. Consulta sus condiciones antes de confirmar un pedido; no se realizará ningún cobro.</p><button onclick="info(3)">Consultar en Contacto</button>',`solicitud/${kind}/${i}`)}
 function demoHistory(){let orders=[];try{orders=JSON.parse(localStorage.getItem('ikigai-demo-orders')||'[]');if(!Array.isArray(orders))orders=[]}catch{}show('<h2>Pedidos de prueba</h2><p>Registros locales de este navegador. Sin cobros ni envíos.</p>'+(orders.length?orders.slice().reverse().map(o=>'<div class="cart-item"><p>'+escapeHTML(o.id)+' · '+escapeHTML(o.total)+' Bs</p><p>'+escapeHTML(o.created_at)+'</p></div>').join(''):'<p>No hay pedidos de prueba.</p>'),'pedidos-prueba')}
 render();badge()

@@ -1,0 +1,7 @@
+@import './global.css';
+.error-page{background:var(--blood);color:white}
+.error-page main{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;text-align:center;gap:24px;padding:32px}
+.error-page img{width:min(65vw,260px);height:auto}
+.error-page h1{font:clamp(90px,25vw,180px)/1 var(--font-brand),sans-serif}
+.error-page p{color:white;font:28px/1.3 var(--font-body)}
+.return-home{background:var(--cream);color:var(--blood);border-radius:12px;padding:16px 24px;min-height:48px;font:20px/1.3 var(--font-body);text-decoration:none}

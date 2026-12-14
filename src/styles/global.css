@@ -1,0 +1,18 @@
+@import '../../style.css';
+:root{--black:#000000;--blood:#780606;--red:#cc0000;--cream:#fef0d5;--white:#ffffff;--pastry-pink:#ff4998;--pastry-brown:#633e33;--pastry-orange:#ffa247;--font-brand:Darumadrop;--font-reading-title:Nanum;--font-merch-title:Nanum;--font-postres-title:Darumadrop;--font-body:Inter,system-ui,sans-serif;--postres-title-font:var(--font-postres-title);--shop-pink:var(--pastry-pink);--shop-orange:var(--pastry-orange);--shop-brown:var(--pastry-brown);--shop-cream:var(--cream)}
+body{background:var(--cream)}
+body[data-category=mangas] h2,body[data-category=mangas] h3{font-family:var(--font-reading-title),cursive}
+.hat-info h3{font-family:var(--font-merch-title),cursive}
+.hat-info p,.info em,.info .tag,.about-page{font-family:var(--font-body)}
+.main-menu{display:flex;flex-direction:column;gap:12px;border:0;margin:0;background:none;padding:4px}
+.main-menu a{display:block;color:var(--blood);text-decoration:none;padding:14px;border:1px solid var(--blood);border-radius:12px;min-height:48px;font:20px/1.3 var(--font-body)}
+.main-menu a[aria-current=page]{background:var(--blood);color:white}
+.main-menu a:hover,.main-menu a:focus-visible{text-decoration:underline;outline:2px solid var(--red)}
+footer a{display:flex;align-items:center;min-height:44px;color:inherit;padding:6px;font-size:.89em}
+.about-page{line-height:1.6;max-width:900px}
+.about-page h1,.about-page h2{font-family:var(--font-brand),sans-serif;margin:24px 0 16px}
+.about-page p{margin-bottom:20px;font-size:17px;color:var(--ink)}
+.about-page #contacto{border-top:2px solid var(--blood);margin-top:32px;padding-top:16px}
+body[data-category=postres] header,body[data-category=postres] footer{background:var(--blood)}
+.dessert-tabs button,.hat-actions button,.sweet-card button,.offer-card button,body[data-category=postres] #panel button,body[data-category=gorros] #panel button{color:var(--black)}
+#panel p,#panel form{font-family:var(--font-body)}

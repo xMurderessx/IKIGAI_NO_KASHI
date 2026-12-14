@@ -1,5 +1,7 @@
 # IKIGAI NO KASHI
 
+**Arquitectura actual multipágina:** index.html es la entrada; lectura.html, postres.html y gorros.html son catálogos independientes. El menú enlaza a esos archivos y a sobre-nosotros.html. 404.html es la página de error. Consulta [el informe actualizado](docs/MULTIPAGINA.md); las referencias a rutas hash de los informes anteriores son históricas.
+
 Proyecto universitario en HTML, CSS y JavaScript con Vite. Se conservan logotipo, Nanum Brush Script, colores, portadas y composición del código recibido. No se migró a React porque la tecnología existente puede mantenerse.
 
 Revisión Mobile First realizada y comprobada en 14 resoluciones. Se mantiene pendiente el acceso a Figma para certificar fidelidad y la configuración de Supabase para cuentas reales. Consulta [INFORME.md](INFORME.md), [captura móvil](docs/capturas/movil.png) y [captura de PC](docs/capturas/escritorio.png).
@@ -31,7 +33,7 @@ Después de `npm run build`, puedes ejecutar `npm run test:production`: inicia y
 
 El catálogo contiene cuatro mangas, 18 postres y siete gorras. Postres y Gorros se reconstruyeron siguiendo las pantallas del prototipo público y sus imágenes originales. Incluye Mochis, Taiyaki, Dorayaki, Dango, Bebidas, Promociones y Combos. Consulta [la actualización](docs/POSTRES-Y-GORROS.md) para sus referencias y límites. No se recibió inventario: 99 es un límite técnico, no stock confirmado.
 
-La tipografía de títulos de Postres está pendiente de confirmación. Por indicación de la usuaria se utiliza Darumadrop One como alternativa visual temporal. Se cambia desde `--postres-title-font` en style.css; Nanum Brush Script se mantiene en el resto donde corresponde. Las licencias de las fuentes adicionales están en src/assets/fonts.
+La fuente confirmada de Postres es MUSASHI. Faltan los archivos EDO, Satoshi, Amanojaku y Musashi; sus alternativas temporales son configurables en src/styles/global.css. Darumadrop One, Inter y Nanum son respaldos, no se presentan como las fuentes finales del manual. Las licencias de las fuentes disponibles están en src/assets/fonts y OFL.txt.
 
 El carrito usa `localStorage` (`ikigai`). Los pedidos son **locales y de prueba**, sin cobro ni envío: `ikigai-demo-orders`. El borrador de compra usa `sessionStorage`. No introduzcas datos sensibles en la demostración. No se solicitan tarjetas ni CVV.
 
