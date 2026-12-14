@@ -63,6 +63,6 @@ El destino autorizado es exclusivamente [xMurderessx/IKIGAI_NO_KASHI](https://gi
 
 Cuando decidas publicar, selecciona Settings → Pages → Source → GitHub Actions en tu repositorio. Si utilizarás Supabase, configura las variables públicas `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` en Settings → Secrets and variables → Actions → Variables.
 
-El workflow `.github/workflows/pages.yml` se activa con push a `main` y también manualmente. Compila y publica `dist`. Vite utiliza `base: '/IKIGAI_NO_KASHI/'`. La navegación usa rutas hash, por ejemplo `#producto/1` y `#carrito`, que admiten recarga sin reescrituras. La URL esperada es https://xmurderessx.github.io/IKIGAI_NO_KASHI/. Consulta el estado realmente verificado del despliegue en INFORME.md.
+El workflow `.github/workflows/pages.yml` se activa con push a `main` y también manualmente. Compila y publica los seis HTML y sus recursos de `dist`. Vite utiliza `base: '/IKIGAI_NO_KASHI/'`. Los apartados tienen URLs HTML independientes; los hashes solo representan fichas, carrito u otros estados internos de cada documento. El contenido de Postres se selecciona mediante `?seccion=mochis`, por ejemplo. GitHub Pages utiliza 404.html para las URLs inexistentes. Consulta el informe vigente en docs/MULTIPAGINA.md.
 
 Referencia: [publicación estática con Vite](https://vite.dev/guide/static-deploy.html).

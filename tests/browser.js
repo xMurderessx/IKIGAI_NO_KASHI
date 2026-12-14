@@ -7,7 +7,7 @@ const sizes=[[320,568],[360,800],[375,667],[390,844],[393,852],[412,915],[430,93
 const results=[];await mkdir('test-results/multipagina',{recursive:true});
 async function close(p){await p.getByRole('button',{name:'Cerrar',exact:true}).click();await expect(p.locator('dialog')).not.toBeVisible()}
 async function menu(p,label){await p.getByRole('button',{name:'Menú',exact:true}).click();await p.getByRole('navigation',{name:'Menú principal'}).getByRole('link',{name:label,exact:true}).click()}
-async function layout(p,name,w,h){await p.evaluate(()=>document.fonts.ready);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name);await p.screenshot({path:`test-results/multipagina/${name}-${w}.png`,fullPage:true});}
+async function layout(p,name,w,h){await p.waitForLoadState('load');await expect.poll(()=>p.evaluate(()=>getComputedStyle(document.body).margin)).toBe('0px');await p.evaluate(()=>document.fonts.ready);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name);await p.screenshot({path:`test-results/multipagina/${name}-${w}.png`,fullPage:true});}
 try{
  for(const [width,height]of sizes){
   const c=await browser.newContext({viewport:{width,height}});const p=await c.newPage();const errors=[];

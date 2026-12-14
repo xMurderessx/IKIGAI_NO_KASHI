@@ -57,6 +57,14 @@ Recorridos reales en Edge para 320, 360, 375, 390, 393, 412, 430, 768, 820, 1024
 
 Resultados completos: pruebas/multipagina.json. Capturas: capturas/multipagina/. El registro de autenticación no se certifica: no hay configuración Supabase ni cuentas de prueba. Los pedidos siguen siendo una demostración, sin cobros ni servicio de entrega real.
 
+## Publicación comprobada
+
+La primera publicación multipágina, commit `7cbcf7ab11d5e0ff3e2bc2edbc8ecd10bb69c47b`, completó [GitHub Actions](https://github.com/xMurderessx/IKIGAI_NO_KASHI/actions/runs/49388460175) con éxito. Después se repitió todo el recorrido sobre https://xmurderessx.github.io/IKIGAI_NO_KASHI/ en los 14 tamaños: todos aprobados, incluidos los seis documentos, carrito de 130 Bs, regreso por logotipo, 404 anidado y portada sin JavaScript. Evidencia: [resultados públicos](pruebas/multipagina-publicada.json).
+
+Durante la comprobación pública se detectó una medición prematura: tras un clic entre documentos, Playwright podía consultar las dimensiones del HTML antes de que llegara el CSS. La lectura inicial usaba el ancho original de las imágenes y se estabilizaba al terminar la descarga. Se añadió espera explícita de carga y comprobación de que el CSS se aplicó antes de medir. No se eliminó ni relajó la aserción de ausencia de desbordamiento.
+
+Las cabeceras generales usan #780606 conforme a la paleta confirmada; Gorros conserva su tono específico observado en el prototipo. Los ajustes posteriores quedan en el historial normal de main, sin reescribir commits.
+
 ## Pendientes
 
 Adjuntar el PDF y las cuatro fuentes; confirmar contacto/horarios/significado del nombre; contrastar el diseño 2.0 y el mapa; integrar y probar Auth, RLS, historial y pedidos reales en Supabase. No se generaron nuevas puntuaciones Lighthouse para esta revisión.

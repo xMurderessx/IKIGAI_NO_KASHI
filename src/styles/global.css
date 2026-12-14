@@ -1,6 +1,7 @@
 @import '../../style.css';
 :root{--black:#000000;--blood:#780606;--red:#cc0000;--cream:#fef0d5;--white:#ffffff;--pastry-pink:#ff4998;--pastry-brown:#633e33;--pastry-orange:#ffa247;--font-brand:Darumadrop;--font-reading-title:Nanum;--font-merch-title:Nanum;--font-postres-title:Darumadrop;--font-body:Inter,system-ui,sans-serif;--postres-title-font:var(--font-postres-title);--shop-pink:var(--pastry-pink);--shop-orange:var(--pastry-orange);--shop-brown:var(--pastry-brown);--shop-cream:var(--cream)}
 body{background:var(--cream)}
+header,footer{background:var(--blood);color:var(--white)}
 body[data-category=mangas] h2,body[data-category=mangas] h3{font-family:var(--font-reading-title),cursive}
 .hat-info h3{font-family:var(--font-merch-title),cursive}
 .hat-info p,.info em,.info .tag,.about-page{font-family:var(--font-body)}
