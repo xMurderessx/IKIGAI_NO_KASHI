@@ -1,4 +1,5 @@
-import { books } from '../data/catalog.js';
+import { mangas as books } from '../data/catalog.js';
+import { renderExtras } from './extras.js';
 import { normalize } from '../utils/cart.js';
 export const dimensions=[[700,1000],[270,420],[1200,1600],[692,1024]];
 const defaultImages=books.map((_,i)=>[240,480,800].map(w=>`./img/optimized/${i+1}-${w}.webp`));
@@ -16,8 +17,8 @@ function card(i,hero,images){
  <button class="red" onclick="detail(${i})" aria-label="Ver ${name}">Ver</button></div>${hero?cover(i,true,images):''}</article>`;
 }
 // El mismo componente genera HTML inicial en Vite y resultados interactivos en el navegador.
-export function renderCatalog({category=1,query='',genre='',images=defaultImages}={}){
- if(category!==1)return {html:'<p class="notice">Aún no hay productos en esta categoría.</p>',count:0};
+export function renderCatalog({category=1,query='',genre='',images=defaultImages,section='catalogo',extraImages}={}){
+ if(category!==1)return renderExtras({category,query,section,extraImages});
  const q=normalize(query.trim()),featured=!q&&!genre;
  const results=books.map((_,i)=>i).filter(i=>(!featured||i)&&normalize(books[i].slice(0,3).join(' ')+' mangas').includes(q)&&books[i][2].includes(genre));
  const genres=[...new Set(books.flatMap(b=>b[2].split(' · ')))];

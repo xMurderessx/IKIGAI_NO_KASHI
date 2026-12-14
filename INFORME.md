@@ -1,5 +1,7 @@
 # Revisión Mobile First de IKIGAI NO KASHI
 
+**Actualización posterior:** ya se incorporaron Postres y Gorros con recursos del prototipo público. Los estados vacíos y las limitaciones de acceso descritos más abajo corresponden a la primera revisión. Consulta [POSTRES-Y-GORROS.md](docs/POSTRES-Y-GORROS.md) para el estado actualizado. Las puntuaciones Lighthouse de este informe son históricas de la revisión anterior.
+
 Fecha: 14 de diciembre de 2026. Se modificó el proyecto existente; se mantuvieron la tecnología HTML/CSS/JavaScript con Vite, logotipo, portadas, Nanum Brush Script y paleta crema, roja y burdeos.
 
 ## Diagnóstico reproducido

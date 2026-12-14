@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { verifyShop } from './shop-flows.js';
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),headless:true});
 const base=process.env.TEST_URL||'http://127.0.0.1:5173/IKIGAI_NO_KASHI/';
 const viewports=[[320,568],[360,800],[375,667],[390,844],[393,852],[412,915],[430,932],[768,1024],[820,1180],[1024,1366],[1280,720],[1366,768],[1440,900],[1920,1080]];
@@ -26,9 +27,8 @@ try{
   await bounds(page,'inicio');
   await page.screenshot({path:`test-results/inicio-${width}x${height}.png`,fullPage:true});
   // Recorridos 1–3: categoría, los cuatro detalles, búsqueda y combinación de filtros.
-  for(const category of ['Postres','Gorras']){
-   await page.getByRole('button',{name:category,exact:true}).click();await expect(page.locator('#catalog')).toContainText('Aún no hay productos');
-  }
+  await page.getByRole('button',{name:'Postres',exact:true}).click();await expect(page.locator('.dessert-group')).toHaveCount(4);
+  await page.getByRole('button',{name:'Gorros',exact:true}).click();await expect(page.locator('.hat-card')).toHaveCount(7);
   await page.getByRole('button',{name:'Mangas',exact:true}).click();
   const names=['El chico que me gusta no es un chico','One Piece','Berserk','Chainsaw Man'];
   for(let i=0;i<names.length;i++){
@@ -81,10 +81,11 @@ try{
   await page.locator('header a').click();await expect(page.locator('#catalog article')).toHaveCount(4);
   await page.getByRole('button',{name:'Ver One Piece',exact:true}).click();await page.reload();await expect(page.locator('#panel h2')).toHaveText('One Piece');await close(page);
   await page.goto(base+'#no-existe');await expect(page.locator('#panel h2')).toHaveText('Página no encontrada');await page.getByRole('button',{name:'Volver al inicio',exact:true}).click();
+  await verifyShop(page,{width,height,base});
   if(width<768){await page.setViewportSize({width:height,height:width});await bounds(page,'horizontal');await page.getByRole('button',{name:'Menú',exact:true}).click();await bounds(page,'menú horizontal');await close(page)}
   // Recorrido 10: cambiar ancho manteniendo el catálogo y la navegación operativos.
   if(width>=1280){await page.setViewportSize({width:390,height:844});await bounds(page,'redimensionar a móvil');await page.setViewportSize({width,height});await bounds(page,'volver a PC');await page.locator('#search').focus();await page.keyboard.press('Tab');assert.notEqual(await page.evaluate(()=>document.activeElement.tagName),'BODY')}
-  results.push({viewport:`${width}x${height}`,status:'OK',cart110:true,flows:'1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase'});
+  results.push({viewport:`${width}x${height}`,status:'OK',cart110:true,postres:18,gorros:7,mixedCart120:true,flows:'Mangas, Postres, Gorros y carrito mixto aprobados; autenticación real pendiente de Supabase'});
   console.log(`${width}x${height}: OK, 110 Bs, controles >=44px, sin desbordamiento`);
   await context.close();
  }

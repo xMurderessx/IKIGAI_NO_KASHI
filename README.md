@@ -29,7 +29,9 @@ Después de `npm run build`, puedes ejecutar `npm run test:production`: inicia y
 
 ## Datos y demostración
 
-El catálogo conserva cuatro mangas. Postres y gorras muestran un estado vacío porque faltan sus productos originales. Los precios y sinopsis se heredaron del prototipo y deben cotejarse con Figma. No se recibió inventario: 99 es un límite técnico, no stock confirmado.
+El catálogo contiene cuatro mangas, 18 postres y siete gorras. Postres y Gorros se reconstruyeron siguiendo las pantallas del prototipo público y sus imágenes originales. Incluye Mochis, Taiyaki, Dorayaki, Dango, Bebidas, Promociones y Combos. Consulta [la actualización](docs/POSTRES-Y-GORROS.md) para sus referencias y límites. No se recibió inventario: 99 es un límite técnico, no stock confirmado.
+
+La tipografía de títulos de Postres está pendiente de confirmación. Por indicación de la usuaria se utiliza Darumadrop One como alternativa visual temporal. Se cambia desde `--postres-title-font` en style.css; Nanum Brush Script se mantiene en el resto donde corresponde. Las licencias de las fuentes adicionales están en src/assets/fonts.
 
 El carrito usa `localStorage` (`ikigai`). Los pedidos son **locales y de prueba**, sin cobro ni envío: `ikigai-demo-orders`. El borrador de compra usa `sessionStorage`. No introduzcas datos sensibles en la demostración. No se solicitan tarjetas ni CVV.
 

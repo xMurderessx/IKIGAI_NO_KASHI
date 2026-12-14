@@ -1,0 +1,26 @@
+import { hats, extras, dessertGroups, drinkGroups, promotions, combos } from '../data/extras.js';
+import { normalize } from '../utils/cart.js';
+export const extraImage=(p,images={})=>images[`${p.category==='gorros'?'gorros':'postres'}/${p.image}.webp`]||`./img/${p.category==='gorros'?'gorros':'postres'}/${p.image}.webp`;
+export const extraCover=(p,images)=>`<img src="${extraImage(p,images)}" alt="${p.name}" width="300" height="300" loading="lazy" class="shop-image">`;
+const groupImage=(g,images)=>extraCover({...g,category:'postres'},images);
+function productCard(p,images){const index=4+extras.indexOf(p);
+ if(p.category==='gorros')return `<article class="hat-card"><div class="hat-photo">${extraCover(p,images)}</div><div class="hat-info"><h3>${p.name}</h3><p>${p.variant}</p><p class="hat-price">Precio: ${p.price} Bs.</p><div class="hat-actions"><button onclick="detail(${index})" aria-label="Información ${p.name}">Información</button><button onclick="detail(${index})" aria-label="Comprar ${p.name}">Comprar</button></div></div></article>`;
+ return `<article class="sweet-card">${extraCover(p,images)}<h3>${p.name}</h3><p>Precio: ${p.price} Bs</p><button onclick="detail(${index})" aria-label="Comprar ${p.name}">Comprar</button></article>`;
+}
+export function renderExtras({category,query='',section='catalogo',extraImages:images={}}){
+ const q=normalize(query.trim());
+ if(category===2){const items=extras.filter(p=>p.category==='gorros'&&normalize(p.name+' '+p.variant+' gorros gorras').includes(q));return {count:items.length,html:'<h2 class="sr-only">Gorros</h2><div class="hats-grid">'+(items.map(p=>productCard(p,images)).join('')||'<p class="notice">Sin coincidencias</p>')+'</div>'}}
+ const tabs=`<nav class="dessert-tabs" aria-label="Secciones de postres">${[['catalogo','Catálogo de postres'],['bebidas','Bebidas'],['promociones','Promociones'],['combos','Combos']].map(([id,name])=>`<button onclick="openDesserts('${id}')" aria-pressed="${section===id}">${name}</button>`).join('')}</nav>`;
+ if(q){const items=extras.filter(p=>p.category==='postres'&&normalize(p.name+' '+p.group+' postres').includes(q));return {count:items.length,html:tabs+'<h2 class="dessert-title">Resultados</h2><div class="sweets-grid">'+(items.map(p=>productCard(p,images)).join('')||'<p class="notice">Sin coincidencias</p>')+'</div>'}}
+ if(section==='catalogo'||section==='bebidas'){
+  const groups=section==='catalogo'?dessertGroups:drinkGroups;
+  return {count:groups.length,html:tabs+`<h2 class="dessert-title">${section==='catalogo'?'Postres japoneses':'Bebidas'}</h2><div class="dessert-groups">`+groups.map(g=>`<button class="dessert-group" aria-label="${g.name}" onclick="openDesserts('${g.id}')">${groupImage(g,images)}<span>${g.name}</span></button>`).join('')+'</div>'};
+ }
+ if(section==='promociones'||section==='combos'){
+  const list=section==='promociones'?promotions:combos;
+  return {count:list.length,html:tabs+`<h2 class="dessert-title">${section==='promociones'?'Promociones':'Combos'}</h2><div class="offers-list">`+list.map((p,i)=>`<article class="offer-card"><h3>${p.name}</h3><p>${p.description}</p><button onclick="requestOffer('${section}',${i})" aria-label="Pedir ${p.name}">Pedir</button></article>`).join('')+'</div>'};
+ }
+ const group=[...dessertGroups,...drinkGroups].find(g=>g.id===section);
+ const items=extras.filter(p=>p.category==='postres'&&p.group===section);
+ return {count:items.length,html:tabs+`<h2 class="dessert-title">${group?.name||'Postres'}</h2><button class="shop-back" onclick="openDesserts('${drinkGroups.includes(group)?'bebidas':'catalogo'}')">← Volver al catálogo</button><div class="sweets-grid">`+(items.map(p=>productCard(p,images)).join('')||'<div class="notice"><p>Consulta la disponibilidad de estas bebidas en Contacto.</p><button onclick="info(3)">Contacto</button></div>')+'</div>'};
+}

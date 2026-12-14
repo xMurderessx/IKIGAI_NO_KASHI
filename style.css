@@ -94,3 +94,64 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .hero .info{padding:32px 48px}
 }
 @media(orientation:landscape) and (max-height:500px){header>div{min-height:76px}dialog{max-height:calc(100dvh - 16px)}}
+
+/* Apartados reconstruidos desde los nodos públicos 2:1047 y 1:15 de Figma. */
+@font-face{font-family:Darumadrop;src:url('./src/assets/fonts/DarumadropOne-latin.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Inter;src:url('./src/assets/fonts/Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--postres-title-font:Darumadrop;--shop-orange:#ffb76e;--shop-pink:#ff6eab;--shop-cream:#fef0d5;--shop-brown:#6c4235}
+body[data-category=postres],body[data-category=gorros]{background:var(--shop-cream)}
+body[data-category=gorros] header,body[data-category=gorros] footer{background:#b33636}
+body[data-category=postres] header,body[data-category=postres] footer{background:#780606}
+body[data-category=postres] header>div{grid-template-columns:44px minmax(0,1fr) 44px 44px}
+body[data-category=postres] header>div{min-height:clamp(110px,32.5vw,146px)}
+body[data-category=postres] header button{background:transparent}
+body[data-category=postres] header button:first-child svg{fill:none;stroke:currentColor;stroke-width:1.7}
+body[data-category=postres] #menu-toggle{font-size:32px}
+body[data-category=postres] footer,body[data-category=gorros] footer{border-top:0}
+body[data-category=postres] header button:first-child{grid-column:4;grid-row:1}
+body[data-category=postres] header button:nth-child(2){grid-column:3;grid-row:1}
+body[data-category=postres] header a{grid-column:2;grid-row:1}
+body[data-category=postres] #menu-toggle{grid-column:1;grid-row:1}
+body[data-category=postres] #catalog,body[data-category=gorros] #catalog{padding-top:4px}
+.shop-image{width:100%;height:auto;object-fit:contain;aspect-ratio:1}
+.hats-grid{display:grid;gap:22px}
+.hat-card{grid-template-columns:minmax(0,42%) minmax(0,58%);gap:0;background:#fef6e5;padding:14px;align-items:center}
+.hat-photo{position:relative;min-width:0}
+.hat-photo::before{content:'';position:absolute;inset:5%;border-radius:50%;background:var(--shop-orange)}
+.hat-photo>.shop-image{position:relative;padding:0;max-height:210px}
+.hat-info{background:var(--shop-orange);border-radius:20px;padding:10px;color:var(--shop-brown);min-width:0}
+.hat-info h3,.hat-info p{font:20px/1.25 Nanum,cursive;color:var(--shop-brown);overflow-wrap:anywhere}
+.hat-info .hat-price{font-size:25px;margin-top:8px}
+.hat-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.hat-actions button{font:12px/1.2 Inter,system-ui;background:var(--shop-pink);color:white;padding:8px 6px;flex:1;min-width:44px}
+.dessert-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;border:0;padding:0;margin:0 0 16px;background:none}
+.dessert-tabs button{flex:0 1 auto;background:#ff4998;color:white;font:17px/1.2 var(--postres-title-font),Nanum,cursive;padding:8px 14px;border-radius:24px}
+.dessert-tabs button[aria-pressed=true]{outline:2px solid #780606;outline-offset:2px}
+.dessert-title{text-align:center;color:#000;font:clamp(30px,7vw,40px)/1.2 var(--postres-title-font),Nanum,cursive;margin:18px 0 24px}
+.dessert-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;margin:20px auto 52px;max-width:820px}
+.dessert-group{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0;background:none;font:600 14px/1.3 Inter,system-ui;color:var(--shop-brown)}
+.dessert-group .shop-image{border-radius:50%;background:var(--shop-orange);padding:18%;width:100%;max-width:210px}
+.dessert-group span{padding:8px 0}
+.sweets-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin:24px 0 44px}
+.sweet-card{display:flex;flex-direction:column;align-items:stretch;background:var(--shop-orange);border-radius:20px;padding:12px;gap:10px;min-width:0}
+.sweet-card .shop-image{height:clamp(100px,27vw,180px);aspect-ratio:auto}
+.sweet-card h3{font:18px/1.25 var(--postres-title-font),Nanum,cursive;color:var(--shop-brown);overflow-wrap:anywhere}
+.sweet-card p{font:600 14px/1.3 Inter,system-ui;color:var(--shop-brown)}
+.sweet-card button,.offer-card button{background:var(--shop-pink);color:white;font:14px/1.2 Inter,system-ui;border-radius:24px;margin-top:auto;width:100%;min-width:44px;padding:8px}
+.shop-back{font:16px/1.3 Inter,system-ui;color:#780606;text-decoration:underline}
+.offers-list{display:grid;gap:20px}
+.offer-card{display:flex;flex-direction:column;gap:12px;background:var(--shop-orange);padding:20px;border-radius:24px;font:14px/1.45 Inter,system-ui}
+.offer-card h3{font-size:16px;font-weight:700;color:var(--shop-brown);text-align:center}
+.offer-card p{font:inherit;color:#240e0d}
+.offer-card button{width:50%;align-self:center}
+body[data-category=postres] #panel button,body[data-category=gorros] #panel button{background:var(--shop-pink);color:white}
+@media(min-width:640px){
+ .hats-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .sweets-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .sweet-card{padding:20px}
+ .dessert-groups{gap:40px 48px}
+ .offers-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1100px){.hats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hat-info h3,.hat-info p{font-size:25px}.hat-info .hat-price{font-size:30px}.hat-actions button{font-size:16px}.sweets-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:430px){.hat-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.hats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
