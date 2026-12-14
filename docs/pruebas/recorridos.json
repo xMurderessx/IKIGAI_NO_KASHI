@@ -1,0 +1,91 @@
+{
+  "base": "http://127.0.0.1:4175/IKIGAI_NO_KASHI/",
+  "results": [
+    {
+      "viewport": "320x568",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "360x800",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "375x667",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "390x844",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "393x852",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "412x915",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "430x932",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "768x1024",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "820x1180",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "1024x1366",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "1280x720",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "1366x768",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "1440x900",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    },
+    {
+      "viewport": "1920x1080",
+      "status": "OK",
+      "cart110": true,
+      "flows": "1–5 y 7–10 aprobados; 6 bloqueado por falta de Supabase"
+    }
+  ],
+  "errors": [],
+  "auth": "No probado contra un proveedor real"
+}

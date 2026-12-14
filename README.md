@@ -1,0 +1,62 @@
+# IKIGAI NO KASHI
+
+Proyecto universitario en HTML, CSS y JavaScript con Vite. Se conservan logotipo, Nanum Brush Script, colores, portadas y composición del código recibido. No se migró a React porque la tecnología existente puede mantenerse.
+
+Revisión Mobile First realizada y comprobada en 14 resoluciones. Se mantiene pendiente el acceso a Figma para certificar fidelidad y la configuración de Supabase para cuentas reales. Consulta [INFORME.md](INFORME.md), [captura móvil](docs/capturas/movil.png) y [captura de PC](docs/capturas/escritorio.png).
+
+## Ejecutar
+
+Requiere Node.js 22 o superior y npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Abre la dirección indicada por Vite. En PowerShell, si la política de scripts impide ejecutar npm, usa `npm.cmd`. Ahora se necesita el servidor; no abrir index.html mediante doble clic.
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+Para repetir las pruebas de navegador, instala Microsoft Edge, inicia el servidor en el puerto 5173 y ejecuta `npm run test:browser` en otra terminal. La ruta local incluye `/IKIGAI_NO_KASHI/`. Se generan capturas y resultados en `test-results/`. Para probar producción inicia `npm run preview -- --port 4173` y configura `TEST_URL=http://127.0.0.1:4173/IKIGAI_NO_KASHI/` en el entorno del comando de prueba. El navegador de pruebas usa un contexto aislado.
+
+`npm run audit` ejecuta Lighthouse móvil y escritorio sobre esa dirección de producción. Puedes cambiarla con `TEST_URL`; en otros equipos indica la ruta de Chrome/Edge con `CHROME_PATH`. Los informes completos se guardan en `test-results/lighthouse/`.
+
+## Datos y demostración
+
+El catálogo conserva cuatro mangas. Postres y gorras muestran un estado vacío porque faltan sus productos originales. Los precios y sinopsis se heredaron del prototipo y deben cotejarse con Figma. No se recibió inventario: 99 es un límite técnico, no stock confirmado.
+
+El carrito usa `localStorage` (`ikigai`). Los pedidos son **locales y de prueba**, sin cobro ni envío: `ikigai-demo-orders`. El borrador de compra usa `sessionStorage`. No introduzcas datos sensibles en la demostración. No se solicitan tarjetas ni CVV.
+
+`npm run optimize` regenera las portadas y fuentes. Se conservan PNG, TTF y WebP completos sin pérdida. Las variantes de pantalla usan WebP de calidad 95. Nanum tiene una variante latina de 18,6 KB y respaldo completo para otros caracteres; el aspecto tipográfico se conserva. La licencia está en OFL.txt. El componente compartido `src/components/catalog.js` genera tanto el HTML inicial como los resultados del buscador para evitar duplicación y saltos de contenido.
+
+## Conectar Figma
+
+Conecta el plugin Figma desde ChatGPT con una cuenta que tenga permiso de lectura sobre [el archivo original](https://www.figma.com/design/PX2l7LKLMXDp09VLHr1XFm/IKIGAI-NO-KASHI---FINAL?node-id=0-1). Si la integración no da acceso a las capas, se necesitarán exportaciones por pantalla y dispositivo, especificaciones tipográficas y de espaciado, recursos originales y conexiones del prototipo.
+
+## Conectar Supabase
+
+1. Crea un proyecto de **pruebas**. Copia `.env.example` a `.env`.
+2. Completa `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` con la URL y clave pública. Nunca uses `service_role` ni claves secretas. Reinicia Vite.
+3. Activa Email/Password en Authentication. Configura Site URL y Redirect URLs para desarrollo y para tu futura URL de Pages. La recuperación utiliza la URL de inicio con `#password`.
+4. Revisa `supabase/schema.sql` antes de ejecutarlo en un proyecto nuevo. No fue ejecutado ni validado en PostgreSQL. No se debe aplicar automáticamente sobre tablas existentes.
+5. Los formularios preparados usan Supabase Auth para registro, login, recuperación, actualización de contraseña, nombre en metadatos y logout. El SDK gestiona la sesión. Falta probarlos con correo real y dos usuarios.
+6. El historial consulta `orders` y depende de RLS. El esquema prepara perfiles, categorías, géneros, productos, inventario, pedidos, detalles y comentarios. El perfil actual utiliza metadatos de Auth; aún no sincroniza `profiles`.
+7. `place_test_order` prepara pedidos transaccionales con precios del servidor, control de stock y clave de reintento. **La interfaz todavía registra compras locales y no llama a esta función**. Falta cargar el catálogo confirmado, conectarlo y probar pedidos/RLS.
+
+Referencias: [Auth por contraseña](https://supabase.com/docs/guides/auth/passwords), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
+## Subir a GitHub
+
+El destino autorizado es exclusivamente [xMurderessx/IKIGAI_NO_KASHI](https://github.com/xMurderessx/IKIGAI_NO_KASHI), rama `main`. Conserva su historial y no uses push forzado. No subas `.env`, `node_modules`, `dist`, `.auth`, `.tools` ni resultados locales; están excluidos. Las evidencias seleccionadas están en docs. La configuración de identidad y credenciales de este proyecto debe ser local; no cambies la configuración global de otros proyectos.
+
+## Publicar en GitHub Pages
+
+Cuando decidas publicar, selecciona Settings → Pages → Source → GitHub Actions en tu repositorio. Si utilizarás Supabase, configura las variables públicas `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` en Settings → Secrets and variables → Actions → Variables.
+
+El workflow `.github/workflows/pages.yml` se activa con push a `main` y también manualmente. Compila y publica `dist`. Vite utiliza `base: '/IKIGAI_NO_KASHI/'`. La navegación usa rutas hash, por ejemplo `#producto/1` y `#carrito`, que admiten recarga sin reescrituras. La URL esperada es https://xmurderessx.github.io/IKIGAI_NO_KASHI/. Consulta el estado realmente verificado del despliegue en INFORME.md.
+
+Referencia: [publicación estática con Vite](https://vite.dev/guide/static-deploy.html).

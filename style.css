@@ -1,0 +1,96 @@
+@font-face{font-family:Nanum;src:url('./font.woff2') format('woff2');font-display:swap;unicode-range:U+0250-1FFF,U+2070-2FFF,U+3040-10FFFF}
+@font-face{font-family:Nanum;src:url('./font-latin.woff2') format('woff2');font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+3000-303F}
+*{box-sizing:border-box}
+:root{color-scheme:light;--cream:#feeed0;--burgundy:#730f13;--red:#d71c24;--ink:#240e0d}
+body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--cream);color:var(--ink);font:clamp(21px,4.8vw,28px)/1.2 Nanum,cursive;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+header,footer{background:var(--burgundy);color:#fff3d8}
+header{padding-top:env(safe-area-inset-top)}
+header>div,main{width:calc(100% - 32px);max-width:1200px;margin-inline:auto}
+/* La cuadrícula reserva espacio real a cada control, sin superponer el logo. */
+header>div{min-height:100px;display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+header a{width:clamp(84px,22vw,128px);max-width:100%;justify-self:center}
+img{display:block;max-width:100%;width:100%;height:auto}
+button,input,select{font:inherit;color:inherit;border:0;background:none}
+button,select{cursor:pointer}
+button{min-height:44px;min-width:44px;border-radius:12px;padding:8px 12px;touch-action:manipulation}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(hover:hover){button:hover{text-decoration:underline}}
+header button{position:relative;background:#ffffff26;width:44px;height:44px;padding:6px;border-radius:50%}
+header button:last-child{border-radius:10px;font:24px Arial}
+header svg{width:100%;height:100%}
+#count:not(:empty){position:absolute;right:-4px;top:-6px;background:var(--red);border-radius:20px;padding:2px 6px;font:16px/1.2 system-ui}
+main{flex:1;padding:16px 0 36px}
+input,nav,select{border:2px solid #801318;border-radius:15px;background:#fff6e3;padding:8px 12px;min-width:0;min-height:44px}
+input{width:100%;cursor:text}
+.search-box{position:relative}
+.search-box input{padding-right:52px}
+#clear-search{position:absolute;inset:2px 3px 2px auto;padding:4px;color:var(--burgundy)}
+[hidden]{display:none!important}
+nav{display:flex;align-items:stretch;gap:0;padding:3px;margin:20px 0}
+nav button{flex:1;padding:7px 4px;min-width:0}
+.active{background:#780f13;color:white}
+article,dialog,.notice{background:#fff6e5;border-radius:21px}
+article{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:4%;padding:4%;margin:0;min-width:0}
+.grid{display:grid;gap:24px}
+.cover{height:auto;max-height:238px;object-fit:contain;align-self:center}
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:10px;justify-content:center;min-width:0;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0;font-size:1.15em;font-weight:400}
+p{font-size:1em;color:#831515}
+.tag{display:inline-block;padding:3px 8px;border-radius:5px;background:#a37777;color:#240e0d;max-width:100%}
+em{font-size:.85em;font-style:normal}
+.red{background:var(--red);color:white;min-width:56%;align-self:flex-end;margin-top:auto}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,47%);padding:0;gap:0;overflow:hidden}
+.hero .info{padding:20px 12px;gap:18px}
+.hero .cover{width:100%;height:100%;max-height:none;object-fit:contain;align-self:stretch}
+.hero .red{align-self:flex-start;width:90%}
+.hero .tag{background:#90292a;color:white}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 20px;border-top:5px solid #90292a;margin-top:16px}
+.row h2{flex:1;min-width:0}
+select{max-width:100%;background:var(--red);color:white;border:0}
+.row select{max-width:58%}
+.filter-reset{margin-top:12px;border:2px solid var(--burgundy)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-evenly;border-top:5px solid var(--red);padding:12px 8px calc(12px + env(safe-area-inset-bottom));gap:0}
+footer button{padding:6px;font-size:.89em;text-decoration:underline}
+/* dvh y el botón fijo dentro del panel mantienen el cierre accesible con teclado móvil. */
+dialog{border:0;width:calc(100% - 24px);max-width:620px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;color:inherit;padding:0 20px 20px;overscroll-behavior:contain}
+dialog::backdrop{background:#28030599}
+body:has(dialog[open]){overflow:hidden}
+.dialog-toolbar{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;background:#fff6e5;padding:8px 0}
+#close{background:var(--burgundy);color:white;line-height:1;font-size:28px}
+#panel{overflow-wrap:anywhere}
+#panel>*{margin-bottom:16px}
+#panel p,.notice{font:17px/1.5 system-ui}
+.notice{padding:24px}
+#panel img{max-height:245px;object-fit:contain}
+#panel button{background:#8b161b;color:white;margin:4px 0;padding:10px 14px}
+#panel form{display:grid;gap:14px;font:17px/1.5 system-ui}
+#panel label{display:grid;gap:6px}
+#panel input,#panel select{font:16px/1.5 system-ui;width:100%}
+.cart-item{padding:12px 0;border-bottom:1px solid #a37777}
+.quantity-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.quantity-controls button{flex-shrink:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:8px;left:8px;z-index:5;transform:translateY(-200%);background:#fff6e5;color:var(--burgundy);padding:12px}
+.skip-link:focus{transform:none}
+@media(min-width:640px){
+ header>div,main{width:calc(100% - 64px)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .grid article{grid-template-columns:minmax(0,1fr);text-align:center;padding:20px;font-size:24px}
+ .grid .info{align-items:center;margin-top:16px}
+ .grid .red{align-self:center;margin-top:12px}
+ .grid .cover{height:220px;max-height:none;width:100%}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,38%)}
+ .hero .info{padding:28px;gap:20px}
+ .hero .cover{height:320px}
+ .hero .red{width:auto;min-width:160px;margin-top:0}
+ dialog{padding-inline:28px}
+}
+@media(min-width:1100px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,34%)}
+ .hero .cover{height:340px}
+ .hero h2{font-size:1.6em}
+ .hero .info{padding:32px 48px}
+}
+@media(orientation:landscape) and (max-height:500px){header>div{min-height:76px}dialog{max-height:calc(100dvh - 16px)}}
