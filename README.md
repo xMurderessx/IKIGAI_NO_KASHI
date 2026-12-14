@@ -1,5 +1,7 @@
 # IKIGAI NO KASHI
 
+Última revisión de botones, navegación y composición: [informe y tabla de comprobaciones](docs/AJUSTES-VISUALES-UX.md), con [capturas finales de móvil y PC](docs/capturas/ajustes-ux/).
+
 **Arquitectura actual multipágina:** index.html es la entrada; lectura.html, postres.html y gorros.html son catálogos independientes. El menú enlaza a esos archivos y a sobre-nosotros.html. 404.html es la página de error. Consulta [el informe actualizado](docs/MULTIPAGINA.md); las referencias a rutas hash de los informes anteriores son históricas.
 
 Proyecto universitario en HTML, CSS y JavaScript con Vite. Se conservan logotipo, Nanum Brush Script, colores, portadas y composición del código recibido. No se migró a React porque la tecnología existente puede mantenerse.
