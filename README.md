@@ -25,6 +25,8 @@ Para repetir las pruebas de navegador, instala Microsoft Edge, inicia el servido
 
 `npm run audit` ejecuta Lighthouse móvil y escritorio sobre esa dirección de producción. Puedes cambiarla con `TEST_URL`; en otros equipos indica la ruta de Chrome/Edge con `CHROME_PATH`. Los informes completos se guardan en `test-results/lighthouse/`.
 
+Después de `npm run build`, puedes ejecutar `npm run test:production`: inicia y detiene su propio servidor y ejecuta los 14 tamaños. GitHub Actions usa este comando con Chromium. Para Windows se usa Edge por defecto; `BROWSER_CHANNEL` permite cambiar el canal.
+
 ## Datos y demostración
 
 El catálogo conserva cuatro mangas. Postres y gorras muestran un estado vacío porque faltan sus productos originales. Los precios y sinopsis se heredaron del prototipo y deben cotejarse con Figma. No se recibió inventario: 99 es un límite técnico, no stock confirmado.

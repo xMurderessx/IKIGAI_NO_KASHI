@@ -32,7 +32,7 @@ Se conserva la proporción de las portadas. La fuente latina pesa 18.588 bytes f
 
 ## Pruebas realizadas
 
-Se ejecutaron Playwright/Edge headless contra desarrollo y contra la compilación con el prefijo real `/IKIGAI_NO_KASHI/`. Los recorridos 1–5 y 7–10 disponibles se aprobaron en:
+Se ejecutaron Playwright/Edge headless contra desarrollo, la compilación con el prefijo real `/IKIGAI_NO_KASHI/` y finalmente contra **la página pública de GitHub Pages**. GitHub Actions también aprobó el recorrido en Linux/Chromium. Los recorridos 1–5 y 7–10 disponibles se aprobaron en:
 
 | Celulares | Tablets | Computadoras |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Medición local sobre la compilación, Lighthouse 13.8.0 con Microsoft Edge. El 
 
 Son mediciones locales de laboratorio; no equivalen a resultados de usuarios reales ni a una auditoría exhaustiva manual de accesibilidad. Persisten oportunidades menores de compresión de imágenes y recursos que bloquean el renderizado. Las mediciones preliminares se usaron para detectar y corregir problemas; una ejecución inicialmente etiquetada como escritorio usó configuración móvil y se descartó como medición de PC.
 
-Evidencias: [captura móvil](docs/capturas/movil.png), [captura escritorio](docs/capturas/escritorio.png), [recorridos](docs/pruebas/recorridos.json), [Lighthouse](docs/pruebas/lighthouse.json). Los informes HTML completos y capturas de todos los tamaños están en `test-results/`, excluidos de Git.
+Evidencias: [captura móvil publicada](docs/capturas/movil.png), [captura escritorio publicada](docs/capturas/escritorio.png), [recorridos locales](docs/pruebas/recorridos.json), [recorridos en la página pública](docs/pruebas/recorridos-publicados.json), [Lighthouse local](docs/pruebas/lighthouse.json). Los informes HTML completos y capturas de todos los tamaños están en `test-results/`, excluidos de Git.
 
 ## Archivos modificados o añadidos en esta revisión
 
@@ -86,6 +86,12 @@ Pendientes: acceso a Figma; productos originales de Postres/Gorras/accesorios y 
 
 Destino único autorizado: [xMurderessx/IKIGAI_NO_KASHI](https://github.com/xMurderessx/IKIGAI_NO_KASHI), rama `main`. Se comprobó mediante la API que el repositorio estaba vacío; no había historial remoto que sobrescribir. Se preparó configuración Git local para xMurderessx sin cambiar la configuración global. No se utilizó VaditKiller.
 
-URL prevista: https://xmurderessx.github.io/IKIGAI_NO_KASHI/. Se verificó mediante la API la sesión de xMurderessx y sus permisos de escritura/administración. GitHub Pages quedó configurado para Actions. La compilación local está aprobada; falta confirmar el resultado de la primera ejecución remota y comprobar la URL pública.
+**Página publicada y comprobada:** https://xmurderessx.github.io/IKIGAI_NO_KASHI/.
+
+Se verificó mediante la API la sesión de xMurderessx y sus permisos de escritura/administración. GitHub Pages quedó configurado para Actions. El commit de implementación es `a79afe4f3616b38dc484fa6600698d120e7d7de0`, creado con el mensaje solicitado. [Su ejecución remota](https://github.com/xMurderessx/IKIGAI_NO_KASHI/actions/runs/49368104130) aprobó npm ci, pruebas unitarias, build, recorridos en Linux/Chromium y publicación.
+
+La URL pública respondió HTTP 200 y aprobó los recorridos en las 14 resoluciones, incluido el carrito de 110 Bs, recarga de rutas, formularios de prueba y navegación. El registro final del recorrido público contiene cero errores JavaScript/HTTP. No se considera aprobado ningún servicio real de autenticación o pago por estas pruebas.
+
+Los commits posteriores de documentación conservan la misma aplicación verificada; el último identificador se puede consultar en [el historial de main](https://github.com/xMurderessx/IKIGAI_NO_KASHI/commits/main/). El estado de cada despliegue queda en [Actions](https://github.com/xMurderessx/IKIGAI_NO_KASHI/actions).
 
 Instrucciones de ejecución, Supabase y publicación: [README.md](README.md).
