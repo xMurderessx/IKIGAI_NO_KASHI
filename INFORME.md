@@ -78,7 +78,11 @@ La integración preparada en `src/services/supabase.js`, las utilidades y la pro
 
 ## Referencias y límites
 
-No fue posible consultar el [diseño](https://www.figma.com/design/PX2l7LKLMXDp09VLHr1XFm/IKIGAI-NO-KASHI---FINAL?node-id=0-1) ni el [prototipo inicial 13:226](https://www.figma.com/proto/PX2l7LKLMXDp09VLHr1XFm/IKIGAI-NO-KASHI---FINAL?node-id=13-226&starting-point-node-id=13%3A226). Figma no está conectado. Por ello no se certifica Pixel Perfect ni se afirma haber inventariado todas sus pantallas, conexiones y variantes. Las capturas se revisaron contra el código heredado; no se compararon directamente con Figma.
+El [archivo de diseño](https://www.figma.com/design/PX2l7LKLMXDp09VLHr1XFm/IKIGAI-NO-KASHI---FINAL?node-id=0-1) respondió 403 de CloudFront también en Edge. Figma MCP no está conectado.
+
+El [prototipo inicial 13:226](https://www.figma.com/proto/PX2l7LKLMXDp09VLHr1XFm/IKIGAI-NO-KASHI---FINAL?node-id=13-226&starting-point-node-id=13%3A226) sí permitió una **vista parcial** en el navegador: fondo negro, logotipo, lema «El rincón de Tokio» y botones Lecturas/Postres/Gorros. Se guardó [esta evidencia](docs/capturas/figma-inicial-parcial.png). Al intentar navegar, la pantalla quedó negra y la solicitud `/api/files/.../prototype/view` respondió 401. No fue posible revisar todas las conexiones ni extraer capas, estilos o recursos originales.
+
+Esta vista inicial difiere del catálogo claro heredado. No se implementó esa pantalla de bienvenida ni su tema oscuro en esta revisión. Tampoco se certifica Pixel Perfect ni se afirma haber inventariado el prototipo completo. Las capturas de la aplicación se revisaron contra el código existente; no hubo una comparación completa con todas las pantallas originales de Figma.
 
 Pendientes: acceso a Figma; productos originales de Postres/Gorras/accesorios y stock confirmado; Supabase real, Auth/correos/RLS con dos usuarios e historial privado; conexión de compra con la función SQL; pasarela real, comentarios/valoraciones y páginas independientes según el prototipo. Las ventanas heredadas se mantienen hasta disponer de esa referencia. No se probaron dispositivos físicos, Safari/iOS ni concurrencia exhaustiva entre pestañas.
 
@@ -92,6 +96,8 @@ Se verificó mediante la API la sesión de xMurderessx y sus permisos de escritu
 
 La URL pública respondió HTTP 200 y aprobó los recorridos en las 14 resoluciones, incluido el carrito de 110 Bs, recarga de rutas, formularios de prueba y navegación. El registro final del recorrido público contiene cero errores JavaScript/HTTP. No se considera aprobado ningún servicio real de autenticación o pago por estas pruebas.
 
-Los commits posteriores de documentación conservan la misma aplicación verificada; el último identificador se puede consultar en [el historial de main](https://github.com/xMurderessx/IKIGAI_NO_KASHI/commits/main/). El estado de cada despliegue queda en [Actions](https://github.com/xMurderessx/IKIGAI_NO_KASHI/actions).
+El despliegue del commit `03975715d0ef262469dd4710fbfcf7ba88f1850f` también finalizó correctamente en [esta ejecución](https://github.com/xMurderessx/IKIGAI_NO_KASHI/actions/runs/49369024104). Se confirmó el mismo SHA en la API de despliegues y se repitió la apertura pública en 390×844 y 1440×900: HTTP 200 y ficha correcta de Berserk.
+
+El último ajuste documental precisa el acceso parcial a Figma, sin cambiar ni volver a publicar la aplicación. Su identificador puede consultarse en [el historial de main](https://github.com/xMurderessx/IKIGAI_NO_KASHI/commits/main/). El estado de cada despliegue queda en [Actions](https://github.com/xMurderessx/IKIGAI_NO_KASHI/actions).
 
 Instrucciones de ejecución, Supabase y publicación: [README.md](README.md).
