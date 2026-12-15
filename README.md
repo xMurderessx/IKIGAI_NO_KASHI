@@ -65,6 +65,8 @@ Conecta el plugin Figma desde ChatGPT con una cuenta que tenga permiso de lectur
 
 ## Conectar Supabase
 
+Puedes autorizar la herramienta oficial desde la terminal integrada con `npm run auth:supabase`. Abre el navegador y solicita un código que debes introducir **en la misma terminal**, nunca en el chat. Utiliza el perfil privado `.auth/supabase/ikigai.yaml`; no modifica los perfiles de otros proyectos. Después de configurar el proyecto exclusivo, `npm run check:supabase` verifica las variables y el acceso a Auth sin mostrar sus valores. El asistente de autorización no crea por sí solo la base de datos: revisa los pasos siguientes.
+
 1. Crear/conectar el proyecto exclusivo **ikigai-no-kashi** siguiendo [esta guía](docs/CUENTAS-SUPABASE.md). No utilizar la base, URL ni credenciales de Burgerhaus & Café.
 2. Completar URL, publishable key y project ref en `.env` y en las variables de GitHub Actions. `.env` permanece excluido. Una configuración parcial o una clave administrativa impide compilar.
 3. En la base nueva, revisar y ejecutar `supabase/schema.sql`, las dos migraciones de `supabase/migrations/` y `supabase/seed.sql`, en ese orden. Las migraciones fueron ejecutadas y comprobadas en PostgreSQL local en memoria; esto no equivale a haberlas aplicado en Supabase remoto.
@@ -86,3 +88,11 @@ Cuando decidas publicar, selecciona Settings → Pages → Source → GitHub Act
 El workflow `.github/workflows/pages.yml` se activa con push a `main` y también manualmente. Compila y publica los seis HTML y sus recursos de `dist`. Vite utiliza `base: '/IKIGAI_NO_KASHI/'`. Los apartados tienen URLs HTML independientes; los hashes solo representan fichas, carrito u otros estados internos de cada documento. El contenido de Postres se selecciona mediante `?seccion=mochis`, por ejemplo. GitHub Pages utiliza 404.html para las URLs inexistentes. Consulta el informe vigente en docs/MULTIPAGINA.md.
 
 Referencia: [publicación estática con Vite](https://vite.dev/guide/static-deploy.html).
+
+## Video continuo de manga
+
+La revisión vigente utiliza dos MP4 H.264 locales de 12 segundos y 24 FPS, sin audio. Las hojas se renderizan como geometría 3D deformable, con ilustraciones originales, luces, sombras y trayectorias periódicas. El centro queda oscuro para el logo y los enlaces HTML. No hay botón Play ni controles nativos. El póster WebP se mantiene cuando hay movimiento reducido, ahorro de datos o autoplay bloqueado.
+
+`npm run test:video` inicia preview, observa 64 segundos reales por formato y guarda grabaciones WebM y métricas en `test-results/video-continuo/`. También acepta `TEST_URL` para comprobar GitHub Pages. Requiere el codificador de Playwright: `npx playwright install ffmpeg` si falta en Windows. En CI se instala con Chromium y se ejecuta antes del despliegue.
+
+Para regenerar el fondo: instala las dependencias de desarrollo, indica `FFMPEG_PATH` si corresponde y ejecuta `npm run render:manga`. Three.js solo se utiliza durante este renderizado, sin añadirse al JavaScript de la tienda. `scripts/check-video-loop.js` comprueba todos los fotogramas y la unión del archivo codificado. Consulta [el informe de esta revisión](docs/VIDEO-CONTINUO-Y-SUPABASE.md).

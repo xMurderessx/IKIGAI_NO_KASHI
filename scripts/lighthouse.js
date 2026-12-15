@@ -3,7 +3,7 @@ import { launch } from 'chrome-launcher';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { mkdir, writeFile } from 'node:fs/promises';
 const url=process.env.TEST_URL||'http://127.0.0.1:4173/IKIGAI_NO_KASHI/';
-const chrome=await launch({chromePath:process.env.CHROME_PATH||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',chromeFlags:['--headless','--disable-gpu','--no-first-run']});
+const chrome=await launch({chromePath:process.env.CHROME_PATH||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',chromeFlags:['--headless','--disable-gpu','--disable-accelerated-video-decode','--no-first-run']});
 await mkdir('test-results/lighthouse',{recursive:true});
 try{
  const summary={};

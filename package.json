@@ -18,7 +18,11 @@
     "start": "npm run dev -- --open",
     "test:static": "node scripts/test-static.js",
     "test:account-ui": "node tests/account-ui-mock.js",
-    "test:auth:real": "node tests/auth-real.js"
+    "test:auth:real": "node tests/auth-real.js",
+    "render:manga": "node scripts/render-manga-loop.js",
+    "test:video": "node scripts/test-video.js",
+    "auth:supabase": "node scripts/authorize-supabase.js",
+    "check:supabase": "node scripts/check-supabase-config.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0"
@@ -30,6 +34,7 @@
     "lighthouse": "^13.8.0",
     "sharp": "^0.35.6",
     "subset-font": "^2.10.0",
+    "three": "0.187.0",
     "vite": "^6.0.0",
     "wawoff2": "^2.0.1"
   }

@@ -1,0 +1,36 @@
+{
+  "base": "http://127.0.0.1:4175/IKIGAI_NO_KASHI/",
+  "results": [
+    {
+      "width": 320,
+      "height": 568,
+      "status": "OK",
+      "sharedCart": 130,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": "OK",
+      "sharedCart": 130,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": "OK",
+      "sharedCart": 130,
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "status": "OK",
+      "sharedCart": 130,
+      "errors": []
+    }
+  ],
+  "noJavaScript": "OK",
+  "blockedJavaScript": "OK",
+  "auth": "Sin Supabase configurado; no se certifica autenticación real"
+}

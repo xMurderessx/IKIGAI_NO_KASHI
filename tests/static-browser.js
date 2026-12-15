@@ -1,6 +1,6 @@
 import {chromium,expect} from '@playwright/test';
 import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';import {mkdir,writeFile} from 'node:fs/promises';import assert from 'node:assert/strict';
-const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':'chromium')});
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),args:process.platform==='win32'?['--disable-gpu','--disable-accelerated-video-decode']:[]});
 const base='http://127.0.0.1:5180/IKIGAI_NO_KASHI/';
 await mkdir('test-results/arranque',{recursive:true});const results=[];
 try{

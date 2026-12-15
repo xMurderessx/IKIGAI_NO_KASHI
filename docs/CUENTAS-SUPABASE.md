@@ -10,6 +10,8 @@ La interfaz y los servicios están implementados. **El registro, login, correo, 
 
 ## Crear y autorizar el proyecto nuevo
 
+Alternativa actual desde VS Code: `npm run auth:supabase` autoriza la CLI oficial mediante navegador y código introducido solo en la terminal. Usa un perfil aislado en `.auth/supabase/`; no pide tokens por chat ni configura otros proyectos. La revisión de video y el estado de esa conexión se documentan en [VIDEO-CONTINUO-Y-SUPABASE.md](VIDEO-CONTINUO-Y-SUPABASE.md). La autorización permite seguir con la configuración, pero no sustituye la creación del proyecto ni las variables de Vite/Pages.
+
 1. En ChatGPT, abrir **Configuración → Aplicaciones**, buscar y añadir **Supabase**, y completar la autorización de la cuenta que administrará IKIGAI. Actualmente no está instalado/autorizado en esta sesión.
 2. Si la creación se hace manualmente: abrir [Supabase Dashboard](https://supabase.com/dashboard), elegir **New project**, seleccionar la organización y escribir `ikigai-no-kashi`. Generar y guardar la contraseña de la base de datos fuera del chat. No seleccionar el proyecto Burgerhaus ni reutilizar su URL/ref.
 3. Esperar a que el proyecto esté listo. En **Connect** o **Settings → API Keys**, obtener la **Project URL** y la clave **publishable** (`sb_publishable_...`). El identificador público es el prefijo de `https://IDENTIFICADOR.supabase.co`. Nunca copiar `sb_secret_...`, `service_role`, la contraseña de PostgreSQL ni tokens de administración al frontend.

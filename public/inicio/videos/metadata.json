@@ -1,26 +1,32 @@
 {
-  "origin": "Canva, dos animaciones manga originales para IKIGAI NO KASHI",
+  "origin": "Escena 3D e ilustraciones originales generadas mediante código local",
+  "script": "scripts/render-manga-loop.js",
   "outputs": [
     {
       "file": "public/inicio/videos/manga-desktop.mp4",
       "width": 1280,
       "height": 720,
-      "duration": 7.96,
+      "duration": 12,
       "fps": 24,
+      "frames": 288,
       "codec": "H.264",
       "audio": false,
-      "bytes": 1922607
+      "bytes": 3131660,
+      "loopEndpoint": "Fotogramas renderizados de t=0 y t=12 idénticos; movimiento periódico, sin fundidos ni inversión del video",
+      "profile": "Constrained Baseline, nivel 3.1; sin B-frames; GOP 48"
     },
     {
       "file": "public/inicio/videos/manga-mobile.mp4",
       "width": 540,
       "height": 960,
-      "duration": 7.96,
+      "duration": 12,
       "fps": 24,
+      "frames": 288,
       "codec": "H.264",
       "audio": false,
-      "bytes": 934478
+      "bytes": 1660756,
+      "loopEndpoint": "Fotogramas renderizados de t=0 y t=12 idénticos; movimiento periódico, sin fundidos ni inversión del video",
+      "profile": "Constrained Baseline, nivel 3.1; sin B-frames; GOP 48"
     }
-  ],
-  "loop": "Fundido temporal de 0,5 s; papel en movimiento natural, sin audio"
+  ]
 }

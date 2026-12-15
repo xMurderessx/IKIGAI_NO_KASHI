@@ -5,7 +5,7 @@ import { verifyMedia } from './media-browser.js';
 import {verifyAccounts} from './accounts-browser.js';
 import { mkdir,writeFile } from 'node:fs/promises';
 const base=process.env.TEST_URL||'http://127.0.0.1:5173/IKIGAI_NO_KASHI/';
-const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),headless:true});
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),headless:true,args:process.platform==='win32'?['--disable-gpu','--disable-accelerated-video-decode']:[]});
 const allSizes=[[320,568],[360,800],[375,667],[390,844],[393,852],[412,915],[430,932],[768,1024],[820,1180],[1024,1366],[1280,720],[1366,768],[1440,900],[1920,1080]];
 // Sin TEST_WIDTHS se comprueba la matriz completa; permite repetir móvil/PC en la web pública.
 const sizes=process.env.TEST_WIDTHS?allSizes.filter(([w])=>process.env.TEST_WIDTHS.split(',').includes(String(w))):allSizes;

@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:4176/IKIGAI_NO_KASHI/",
+  "evidence": [
+    {
+      "width": 390,
+      "file": "docs/videos/manga-continuo/inicio-390.mp4",
+      "source": "Grabación real de Playwright, recortada entre los segundos 4 y 20",
+      "seconds": 16,
+      "minScreenDifference": 11.371744791666666,
+      "meanScreenDifference": 13.523249421296295,
+      "softwareDecode": true
+    },
+    {
+      "width": 1440,
+      "file": "docs/videos/manga-continuo/inicio-1440.mp4",
+      "source": "Grabación real de Playwright, recortada entre los segundos 4 y 20",
+      "seconds": 16,
+      "minScreenDifference": 12.7041015625,
+      "meanScreenDifference": 14.188896122685186,
+      "softwareDecode": true
+    }
+  ]
+}

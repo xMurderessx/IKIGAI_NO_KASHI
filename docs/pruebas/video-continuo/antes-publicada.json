@@ -1,0 +1,42 @@
+[
+  {
+    "width": 390,
+    "start": {
+      "time": 2.0016,
+      "paused": false,
+      "ready": 4,
+      "opacity": "1",
+      "playing": true,
+      "motion": "full"
+    },
+    "end": {
+      "time": 5.8548,
+      "paused": false,
+      "ready": 2,
+      "opacity": "1",
+      "playing": true,
+      "motion": "full"
+    },
+    "meanPixelDelta": 32.763888888888886
+  },
+  {
+    "width": 1440,
+    "start": {
+      "time": 1.0401,
+      "paused": false,
+      "ready": 4,
+      "opacity": "1",
+      "playing": true,
+      "motion": "full"
+    },
+    "end": {
+      "time": 6.8357,
+      "paused": false,
+      "ready": 2,
+      "opacity": "1",
+      "playing": true,
+      "motion": "full"
+    },
+    "meanPixelDelta": 20.212480709876544
+  }
+]

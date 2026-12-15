@@ -14,7 +14,7 @@ export async function verifyMedia(p,{base,width,height}){
  const video=p.locator('video');
  await expect.poll(()=>video.evaluate(v=>v.currentTime),{timeout:20000}).toBeGreaterThan(.1);
  const media=await video.evaluate(v=>({src:v.currentSrc,duration:v.duration,width:v.videoWidth,height:v.videoHeight,muted:v.muted,loop:v.loop,inline:v.playsInline,controls:v.controls}));
- assert.ok(media.duration>7.8&&media.duration<8.3);assert.ok(media.muted&&media.loop&&media.inline&&!media.controls);
+ assert.ok(media.duration>=10&&media.duration<=15);assert.ok(media.muted&&media.loop&&media.inline&&!media.controls);
  assert.ok(width<768?media.height>media.width:media.width>media.height);
  assert.match(media.src,/manga-(mobile|desktop)\.mp4/);
  await video.evaluate(v=>{v.currentTime=v.duration-.15});

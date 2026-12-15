@@ -1,0 +1,29 @@
+{
+  "method": "Decodificación de todos los fotogramas H.264; diferencias absolutas en luminancia a 160×90. No mide una conexión Supabase.",
+  "results": [
+    {
+      "file": "public/inicio/videos/manga-desktop.mp4",
+      "frames": 288,
+      "fps": 24,
+      "duration": 12,
+      "audio": false,
+      "minAdjacentDelta": 2.4409722222222223,
+      "meanAdjacentDelta": 3.0285873983739813,
+      "p95AdjacentDelta": 3.7406944444444443,
+      "seamDelta": 3.1430555555555557,
+      "seamToP95": 0.840233171202614
+    },
+    {
+      "file": "public/inicio/videos/manga-mobile.mp4",
+      "frames": 288,
+      "fps": 24,
+      "duration": 12,
+      "audio": false,
+      "minAdjacentDelta": 2.5857638888888888,
+      "meanAdjacentDelta": 3.2529950638792076,
+      "p95AdjacentDelta": 3.847638888888889,
+      "seamDelta": 4.071944444444444,
+      "seamToP95": 1.058296935349962
+    }
+  ]
+}
