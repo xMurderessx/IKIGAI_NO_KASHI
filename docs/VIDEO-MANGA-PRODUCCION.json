@@ -1,0 +1,196 @@
+{
+  "revision": "manga-2026-12-14",
+  "previous": "VIDEO-PRODUCCION.json (escena Tokio sustituida)",
+  "horizontal": {
+    "job": "4abbd527-6875-4b31-89d5-846a73867a16",
+    "asset": "VAHdwN3zf-s",
+    "source": "https://www.canva.com/V/VAHdwN3zf-s",
+    "specification": {
+      "schema_version": 1,
+      "blueprint": {
+        "id": "generic",
+        "revision": "eb3579efe49e8db0de21d7fd",
+        "selection_reason": "Un único plano continuo de un espacio ficticio de páginas manga tridimensionales, sin producto comercial ni presentador. No se usa un anuncio de producto porque es un fondo decorativo de navegación."
+      },
+      "brief": {
+        "objective": "Crear un fondo cinematográfico original que transmita entrar al universo de un manga, con páginas tridimensionales y un bucle de ocho segundos.",
+        "audience": "Visitantes de IKIGAI NO KASHI.",
+        "placement": "Fondo de portada web, detrás de un logo y enlaces HTML blancos. Centro oscuro y despejado.",
+        "subject": "Páginas físicas de manga con curvatura natural, hojas flotando en varios planos y viñetas originales de tinta, trama de puntos, paisajes e ilustraciones japonesas en blanco y negro.",
+        "verified_claims": [],
+        "call_to_action": "Ninguna dentro del video. La interfaz HTML permanece independiente."
+      },
+      "output": {
+        "engine": "h3max",
+        "aspect_ratio": "16:9",
+        "duration_seconds": 8,
+        "resolution": "768p"
+      },
+      "visual_direction": {
+        "style": "anime",
+        "concept": "Entrar en un manga: papel tridimensional curvado, tinta y viñetas originales flotando en un espacio negro; pequeñas marcas burdeos y rojas, sin destellos.",
+        "setting": "Espacio negro continuo con hojas de manga a los lados, en primer plano y en profundidad. El centro permanece oscuro y vacío para la interfaz. Solo se ve papel y tinta originales, sin personas físicas.",
+        "look": "Ilustraciones manga impresas en papel crema tenue, tinta negra, tramas de puntos y líneas expresivas. Volumen tridimensional, sombras naturales, luz rasante suave, negros profundos, burdeos #780606 y rojo #CC0000 puntuales.",
+        "continuity": "Las hojas conservan su forma y composición; se curvan al pasar como un manga hojeado. Cámara en un único arco lento que vuelve al encuadre inicial. Último estado compatible con el primero para bucle."
+      },
+      "storyboard": [
+        {
+          "id": "manga-loop",
+          "start_ms": 0,
+          "end_ms": 8000,
+          "intention": "Inmersión tranquila en la lectura de manga.",
+          "reference_ids": [
+            "manga-space"
+          ],
+          "framing": "Plano continuo con hojas físicas en distintos planos y centro negro despejado. Geometría realista del papel, perspectiva y profundidad de campo.",
+          "action": "0 a 2 s: aparecen suavemente varias páginas de manga, detalles de tinta y viñetas. 2 a 4 s: las páginas pasan lentamente con curvatura natural, mostrando distintas ilustraciones originales y tramas impresas. 4 a 6 s: la vista se desplaza suavemente entre las hojas, con sombras y capas de profundidad. 6 a 8 s: las hojas regresan a la composición inicial para un bucle continuo. Tinta expandiéndose sutilmente y líneas de velocidad impresas acompañan el movimiento; páginas siempre tenues y centro oscuro.",
+          "camera_movement": "Un solo arco de cámara muy lento entre las capas de papel, volviendo al encuadre inicial al final.",
+          "lighting": "Luz rasante suave sobre papel crema tenue; sombras naturales profundas, centro negro, acentos pequeños rojos y burdeos; blancos apagados sin destellos.",
+          "dialogue": "",
+          "transition": "cut"
+        }
+      ],
+      "reference_images": [
+        {
+          "id": "manga-space",
+          "role": "scene",
+          "subject_kind": "fictional",
+          "description": "Espacio ficticio con hojas manga tridimensionales, tinta y viñetas originales, sin personas físicas ni textos.",
+          "preserve_details": [
+            "Centro oscuro despejado",
+            "Papel curvado tridimensional",
+            "Ilustraciones impresas originales en tinta negra"
+          ],
+          "source": {
+            "kind": "generate",
+            "image_prompt": "Espacio cinematográfico negro con hojas físicas de manga flotando en distintos planos alrededor de un centro vacío oscuro. Papel crema tenue curvado con volumen tridimensional y sombras naturales, ilustraciones originales impresas de arquitectura japonesa y paisajes, tramas de puntos y líneas de velocidad, pequeños detalles rojos y burdeos. No hay personas físicas, texto, logos ni personajes reconocibles."
+          }
+        }
+      ],
+      "audio": {
+        "mode": "none",
+        "music": "Ninguna. Silencio total.",
+        "ambience": "Ningún sonido."
+      },
+      "constraints": [
+        "Una sola toma continua, sin destellos ni cortes bruscos. Ilustraciones originales; sin series, personajes reconocibles, logotipos, texto añadido o marcas de agua.",
+        "No es una ilustración plana desplazándose: el papel tiene curvatura, perspectiva, volumen y sombras, y las hojas pasan naturalmente."
+      ],
+      "assumptions": [
+        "El logotipo, eslogan y botones se implementan en HTML y no se generan dentro de la película."
+      ]
+    }
+  },
+  "vertical": {
+    "job": "7456885c-808f-4c5e-b23a-800ed921601e",
+    "asset": "VAHdwG9ADWs",
+    "source": "https://www.canva.com/V/VAHdwG9ADWs",
+    "specification": {
+      "schema_version": 1,
+      "blueprint": {
+        "id": "generic",
+        "revision": "eb3579efe49e8db0de21d7fd",
+        "selection_reason": "Un único plano continuo de un espacio ficticio de páginas manga tridimensionales, sin producto comercial ni presentador. No se usa un anuncio de producto porque es un fondo decorativo de navegación."
+      },
+      "brief": {
+        "objective": "Crear un fondo cinematográfico original que transmita entrar al universo de un manga, con páginas tridimensionales y un bucle de ocho segundos.",
+        "audience": "Visitantes de IKIGAI NO KASHI.",
+        "placement": "Fondo vertical de portada móvil. Papel en los bordes superior, inferior y laterales; franja central oscura despejada para el logo y tres enlaces apilados.",
+        "subject": "Páginas físicas de manga con curvatura natural, hojas flotando en varios planos y viñetas originales de tinta, trama de puntos, paisajes e ilustraciones japonesas en blanco y negro.",
+        "verified_claims": [],
+        "call_to_action": "Ninguna dentro del video. La interfaz HTML permanece independiente."
+      },
+      "output": {
+        "engine": "h3max",
+        "aspect_ratio": "9:16",
+        "duration_seconds": 8,
+        "resolution": "768p"
+      },
+      "visual_direction": {
+        "style": "anime",
+        "concept": "Entrar en un manga: papel tridimensional curvado, tinta y viñetas originales flotando en un espacio negro; pequeñas marcas burdeos y rojas, sin destellos.",
+        "setting": "Espacio negro continuo con hojas de manga a los lados, en primer plano y en profundidad. El centro permanece oscuro y vacío para la interfaz. Solo se ve papel y tinta originales, sin personas físicas. Composición vertical con capas de papel visibles alrededor de los bordes y una columna central oscura libre.",
+        "look": "Ilustraciones manga impresas en papel crema tenue, tinta negra, tramas de puntos y líneas expresivas. Volumen tridimensional, sombras naturales, luz rasante suave, negros profundos, burdeos #780606 y rojo #CC0000 puntuales.",
+        "continuity": "Las hojas conservan su forma y composición; se curvan al pasar como un manga hojeado. Cámara en un único arco lento que vuelve al encuadre inicial. Último estado compatible con el primero para bucle."
+      },
+      "storyboard": [
+        {
+          "id": "manga-loop",
+          "start_ms": 0,
+          "end_ms": 8000,
+          "intention": "Inmersión tranquila en la lectura de manga.",
+          "reference_ids": [
+            "manga-space"
+          ],
+          "framing": "Plano continuo con hojas físicas en distintos planos y centro negro despejado. Geometría realista del papel, perspectiva y profundidad de campo.",
+          "action": "0 a 2 s: aparecen suavemente varias páginas de manga, detalles de tinta y viñetas. 2 a 4 s: las páginas pasan lentamente con curvatura natural, mostrando distintas ilustraciones originales y tramas impresas. 4 a 6 s: la vista se desplaza suavemente entre las hojas, con sombras y capas de profundidad. 6 a 8 s: las hojas regresan a la composición inicial para un bucle continuo. Tinta expandiéndose sutilmente y líneas de velocidad impresas acompañan el movimiento; páginas siempre tenues y centro oscuro.",
+          "camera_movement": "Un solo arco de cámara muy lento entre las capas de papel, volviendo al encuadre inicial al final.",
+          "lighting": "Luz rasante suave sobre papel crema tenue; sombras naturales profundas, centro negro, acentos pequeños rojos y burdeos; blancos apagados sin destellos.",
+          "dialogue": "",
+          "transition": "cut"
+        }
+      ],
+      "reference_images": [
+        {
+          "id": "manga-space",
+          "role": "scene",
+          "subject_kind": "fictional",
+          "description": "Espacio ficticio con hojas manga tridimensionales, tinta y viñetas originales, sin personas físicas ni textos.",
+          "preserve_details": [
+            "Centro oscuro despejado",
+            "Papel curvado tridimensional",
+            "Ilustraciones impresas originales en tinta negra"
+          ],
+          "source": {
+            "kind": "generate",
+            "image_prompt": "Espacio cinematográfico negro con hojas físicas de manga flotando en distintos planos alrededor de un centro vacío oscuro. Papel crema tenue curvado con volumen tridimensional y sombras naturales, ilustraciones originales impresas de arquitectura japonesa y paisajes, tramas de puntos y líneas de velocidad, pequeños detalles rojos y burdeos. No hay personas físicas, texto, logos ni personajes reconocibles. Composición vertical 9:16, dejando la columna central despejada y oscura."
+          }
+        }
+      ],
+      "audio": {
+        "mode": "none",
+        "music": "Ninguna. Silencio total.",
+        "ambience": "Ningún sonido."
+      },
+      "constraints": [
+        "Una sola toma continua, sin destellos ni cortes bruscos. Ilustraciones originales; sin series, personajes reconocibles, logotipos, texto añadido o marcas de agua.",
+        "No es una ilustración plana desplazándose: el papel tiene curvatura, perspectiva, volumen y sombras, y las hojas pasan naturalmente."
+      ],
+      "assumptions": [
+        "El logotipo, eslogan y botones se implementan en HTML y no se generan dentro de la película."
+      ]
+    }
+  },
+  "encoding": {
+    "script": "scripts/render-video.js",
+    "durationSeconds": 7.96,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "audio": false,
+    "fps": 24,
+    "loop": "Fundido entre cola y cabecera de 0,5 s",
+    "grading": "Saturación reducida y luces cálidas; zona central oscurecida por CSS",
+    "desktop": {
+      "file": "public/inicio/videos/manga-desktop.mp4",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1922607
+    },
+    "mobile": {
+      "file": "public/inicio/videos/manga-mobile.mp4",
+      "width": 540,
+      "height": 960,
+      "bytes": 934478
+    },
+    "posters": [
+      {
+        "file": "public/inicio/img/manga-desktop.webp",
+        "bytes": 71520
+      },
+      {
+        "file": "public/inicio/img/manga-mobile.webp",
+        "bytes": 38438
+      }
+    ]
+  }
+}

@@ -1,26 +1,26 @@
 {
-  "origin": "Canva, video generado para IKIGAI NO KASHI",
+  "origin": "Canva, dos animaciones manga originales para IKIGAI NO KASHI",
   "outputs": [
     {
-      "file": "public/inicio/videos/tokio-desktop.mp4",
+      "file": "public/inicio/videos/manga-desktop.mp4",
       "width": 1280,
       "height": 720,
-      "duration": 6,
+      "duration": 7.96,
       "fps": 24,
       "codec": "H.264",
       "audio": false,
-      "bytes": 842772
+      "bytes": 1922607
     },
     {
-      "file": "public/inicio/videos/tokio-mobile.mp4",
-      "width": 768,
-      "height": 432,
-      "duration": 6,
+      "file": "public/inicio/videos/manga-mobile.mp4",
+      "width": 540,
+      "height": 960,
+      "duration": 7.96,
       "fps": 24,
       "codec": "H.264",
       "audio": false,
-      "bytes": 226812
+      "bytes": 934478
     }
   ],
-  "loop": "Fundido temporal de 0,5 s; bucle de 6 s sin pista de audio"
+  "loop": "Fundido temporal de 0,5 s; papel en movimiento natural, sin audio"
 }

@@ -1,6 +1,6 @@
 # IKIGAI NO KASHI
 
-**Actualización de arranque, video y tema:** [informe actual](docs/ARRANQUE-VIDEO-TEMA.md). Los seis HTML ahora incluyen contenido real y funcionan también sin el procesamiento de Vite; se mantiene Vite para desarrollo y GitHub Pages.
+**Revisión vigente:** [portada manga, encabezado común y tema global](docs/NAVEGACION-TEMA-MANGA.md). La portada no tiene Play ni hamburguesa; los tres catálogos comparten el encabezado y el menú lateral derecho. El tema y la desactivación de animaciones se conservan entre páginas. Los seis HTML contienen contenido real y funcionan también sin procesarlos mediante Vite; [diagnóstico del arranque](docs/ARRANQUE-VIDEO-TEMA.md).
 
 Última revisión de botones, navegación y composición: [informe y tabla de comprobaciones](docs/AJUSTES-VISUALES-UX.md), con [capturas finales de móvil y PC](docs/capturas/ajustes-ux/).
 
@@ -29,7 +29,9 @@ Los HTML fuente se pueden abrir con Live Server o directamente para consultar el
 
 Cada apartado tiene su controlador, estilo y acceso a datos en `src/pages/inicio/`, `src/pages/lecturas/`, `src/pages/postres/` y `src/pages/gorras/`. Las entradas anteriores siguen como enlaces de compatibilidad; las URL HTML no cambian. Los componentes y servicios compartidos permanecen en `src/components/`, `src/services/` y `src/utils/`.
 
-El video está en `public/inicio/videos/`, con imágenes WebP en `public/inicio/img/`. Para volver a codificar el original se utiliza `node scripts/render-video.js ruta/al/original.mp4`, indicando `FFMPEG_PATH` si ffmpeg está instalado en otra ubicación. El sitio publicado usa los MP4 incluidos y no necesita ffmpeg ni Canva durante la navegación.
+El video manga está en `public/inicio/videos/manga-desktop.mp4` y `manga-mobile.mp4`, con imágenes WebP en `public/inicio/img/`. Para volver a codificar los originales se utiliza `node scripts/render-video.js original-horizontal.mp4 original-vertical.mp4`, indicando `FFMPEG_PATH` si ffmpeg está instalado en otra ubicación. El sitio publicado usa los MP4 incluidos y no necesita ffmpeg ni Canva durante la navegación.
+
+Las paletas están centralizadas en `src/styles/temas.css` y las preferencias en `src/services/preferences.js`. Se aplican antes del primer dibujo y siguen el dispositivo si no hay elección guardada. En el menú de cada catálogo → Preferencias puedes cambiar el tema o desactivar animaciones. Desde la portada, Tab muestra «Preferencias de movimiento». No hay controles visibles de reproducción sobre el fondo.
 
 `npm run test:static` comprueba los HTML por HTTP sin Vite y por `file://`, además del carrito y el tema. El workflow ejecuta estas pruebas antes de publicar.
 
@@ -49,7 +51,7 @@ Después de `npm run build`, puedes ejecutar `npm run test:production`: inicia y
 
 El catálogo contiene cuatro mangas, 18 postres y siete gorras. Postres y Gorros se reconstruyeron siguiendo las pantallas del prototipo público y sus imágenes originales. Incluye Mochis, Taiyaki, Dorayaki, Dango, Bebidas, Promociones y Combos. Consulta [la actualización](docs/POSTRES-Y-GORROS.md) para sus referencias y límites. No se recibió inventario: 99 es un límite técnico, no stock confirmado.
 
-La fuente confirmada de Postres es MUSASHI. Faltan los archivos EDO, Satoshi, Amanojaku y Musashi; sus alternativas temporales son configurables en src/styles/global.css. Darumadrop One, Inter y Nanum son respaldos, no se presentan como las fuentes finales del manual. Las licencias de las fuentes disponibles están en src/assets/fonts y OFL.txt.
+La fuente confirmada de Postres es MUSASHI. Faltan los archivos autorizados EDO, Amanojaku y Musashi; sus alternativas temporales son configurables en src/styles/global.css. Satoshi utiliza la distribución web oficial de Fontshare, con Inter como respaldo local. Darumadrop One y Nanum son alternativas temporales; sus licencias están en src/assets/fonts y OFL.txt.
 
 El carrito usa `localStorage` (`ikigai`). Los pedidos son **locales y de prueba**, sin cobro ni envío: `ikigai-demo-orders`. El borrador de compra usa `sessionStorage`. No introduzcas datos sensibles en la demostración. No se solicitan tarjetas ni CVV.
 

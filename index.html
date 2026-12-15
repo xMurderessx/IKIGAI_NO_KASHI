@@ -1,6 +1,13 @@
 ﻿<!doctype html>
 <html lang="es">
-<head><script data-theme-init>try{document.documentElement.dataset.theme=localStorage.getItem("ikigai-theme")==="dark"?"dark":"light"}catch{}</script>
+<head><script data-theme-init>(function applyInitialPreferences(){
+ const root=document.documentElement;let theme=null,motion=null;
+ try{theme=localStorage.getItem('ikigai-theme');motion=localStorage.getItem('ikigai-motion')}catch{}
+ const dark=typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches;
+ const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ root.dataset.theme=theme==='dark'||theme!=='light'&&dark?'dark':'light';
+ root.dataset.motion=motion==='reduced'||reduced?'reduced':'full';
+})();</script>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <title>Inicio · IKIGAI NO KASHI</title>
@@ -10,23 +17,17 @@
 <meta name="ikigai-runtime" content="static"></head>
 <body class="entrance" data-page="inicio">
  <div class="entrance-media" aria-hidden="true">
-  <picture><source media="(max-width:767px)" srcset="./public/inicio/img/tokio-512.webp"><img src="./public/inicio/img/tokio-1280.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
-  <video id="entrance-video" autoplay muted loop playsinline preload="none" tabindex="-1" data-mobile="./public/inicio/videos/tokio-mobile.mp4" data-desktop="./public/inicio/videos/tokio-desktop.mp4"></video>
+  <picture><source media="(max-width:767px)" srcset="./public/inicio/img/manga-mobile.webp"><img src="./public/inicio/img/manga-desktop.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
+  <video id="entrance-video" autoplay muted loop playsinline preload="none" tabindex="-1" data-mobile="./public/inicio/videos/manga-mobile.mp4" data-desktop="./public/inicio/videos/manga-desktop.mp4"></video>
  </div>
  <div class="entrance-tools">
-  <button id="entrance-menu" aria-label="Menú" aria-haspopup="dialog" aria-controls="entrance-dialog" aria-expanded="false">☰</button>
   <button class="entrance-moon" data-theme-toggle data-theme-icon aria-label="Activar modo oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 15.5A8.8 8.8 0 018.5 4 8.8 8.8 0 1020 15.5Z"/></svg></button>
  </div>
+ <a class="skip-link" href="lectura.html#preferencias">Preferencias de movimiento</a>
  <main class="entrance-main">
   <div class="entrance-brand"><h1><img src="img/logo.png" width="421" height="207" alt="IKIGAI NO KASHI"></h1><p>El rincón de Tokio</p></div>
   <nav class="entrance-links" aria-label="Apartados principales"><a href="lectura.html">Lecturas</a><a href="postres.html">Postres</a><a href="gorros.html">Gorros</a></nav>
  </main>
- <dialog id="entrance-dialog" class="menu-panel" aria-labelledby="entrance-menu-title">
-  <div class="dialog-toolbar"><button id="entrance-close" aria-label="Cerrar">×</button></div>
-  <h2 id="entrance-menu-title">Menú</h2>
-  <nav class="main-menu" aria-label="Menú principal"><a href="postres.html">Postres</a><a href="lectura.html">Mangas / Lectura</a><a href="gorros.html">Gorros</a><a href="sobre-nosotros.html">Sobre nosotros</a><a href="lectura.html#carrito" data-entrance-cart>Carrito</a><a href="lectura.html#perfil" data-entrance-account>Mi cuenta</a><a href="sobre-nosotros.html#contacto">Contacto</a></nav>
- </dialog>
- <button id="video-toggle" class="media-toggle" aria-label="Reproducir fondo animado" aria-pressed="false"><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg></button>
  <!--vite-entry-->
 <script defer src="./public/runtime/loader.js"></script></body>
 </html>

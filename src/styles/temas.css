@@ -1,0 +1,93 @@
+/* Paletas compartidas. Las fotografías y las portadas nunca se filtran ni invierten. */
+:root{
+ --page-bg:#fef0d5;--secondary-bg:#ffffff;--card-bg:#fff6e5;--modal-bg:#fef0d5;
+ --text-primary:#000000;--text-secondary:#633e33;--border-color:#780606;
+ --control-bg:#fff6e3;--accent:#cc0000;--accent-text:#ffffff;--highlight:#cc0000;
+ --bar-bg:#780606;--bar-text:#ffffff;--button-bg:#780606;--button-text:#ffffff;
+ --hover-bg:#ffffff20;--selected-bg:#fef0d5;--selected-text:#780606;
+ --pastry-card:#ffa247;--pastry-text:#633e33;--pastry-circle:#ffa247;
+ --pastry-action:#ff4998;--error-text:#780606;--error-page-bg:#780606;--error-page-text:#ffffff;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;--page-bg:#121012;--secondary-bg:#1a1518;--card-bg:#231c20;--modal-bg:#231c20;
+ --text-primary:#fef0d5;--text-secondary:#d8c9bc;--border-color:#9b7884;
+ --control-bg:#1a1518;--accent:#e53935;--accent-text:#000000;--highlight:#ff6b6b;
+ --bar-bg:#1a1518;--bar-text:#fef0d5;--button-bg:#780606;--button-text:#fef0d5;
+ --hover-bg:#fef0d51a;--pastry-card:#3b2822;--pastry-text:#fef0d5;--pastry-circle:#8e552b;
+ --error-text:#ffb3b3;--error-page-bg:#121012;--error-page-text:#fef0d5;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme]{--ink:var(--text-primary)}
+:root[data-theme] body:not(.entrance){background:var(--page-bg);color:var(--text-primary)}
+:root[data-theme] body:not(.entrance) p{color:var(--text-secondary)}
+:root[data-theme] article,:root[data-theme] .notice{background:var(--card-bg);color:var(--text-primary)}
+:root[data-theme] dialog,:root[data-theme] .dialog-toolbar{background:var(--modal-bg);color:var(--text-primary)}
+:root[data-theme] input,:root[data-theme] select{background:var(--control-bg);color:var(--text-primary);border:2px solid var(--border-color)}
+:root[data-theme] input::placeholder{color:var(--text-secondary);opacity:1}
+:root[data-theme] #clear-search{color:var(--text-primary)}
+:root[data-theme] .row select,:root[data-theme] .red{background:var(--accent);color:var(--accent-text)}
+:root[data-theme] #panel button{background:var(--button-bg);color:var(--button-text)}
+:root[data-theme] #close{background:var(--button-bg);color:var(--button-text)}
+:root[data-theme] #panel .field-error{color:var(--error-text)}
+:root[data-theme] .about-page p,:root[data-theme] .info,:root[data-theme] .info p{color:var(--text-primary)}
+:root[data-theme] .cart-item{border-color:var(--border-color)}
+:root[data-theme] .filter-reset,:root[data-theme] .pastry-search summary{color:var(--text-primary);border-color:var(--border-color)}
+:root[data-theme] .dessert-title,:root[data-theme] .dessert-group,:root[data-theme] .shop-back{color:var(--pastry-text)}
+:root[data-theme] .hat-card{background:var(--card-bg)}
+:root[data-theme] .hat-info,:root[data-theme] .sweet-card,:root[data-theme] .offer-card{background:var(--pastry-card);color:var(--pastry-text)}
+:root[data-theme] .hat-info h3,:root[data-theme] .hat-info p,:root[data-theme] .sweet-card h3,:root[data-theme] .sweet-card p,:root[data-theme] .offer-card h3,:root[data-theme] .offer-card p{color:var(--pastry-text)}
+:root[data-theme] .hat-photo::before,:root[data-theme] .dessert-group .shop-image{background:var(--pastry-circle)}
+:root[data-theme] .hat-actions button,:root[data-theme] .sweet-card button,:root[data-theme] .offer-card button,:root[data-theme] .dessert-tabs button{background:var(--pastry-action);color:#000}
+:root[data-theme] body[data-category=postres] #panel>button,:root[data-theme] body[data-category=gorros] #panel>button,:root[data-theme] body[data-category=postres] .purchase-selection>button,:root[data-theme] body[data-category=gorros] .purchase-selection>button{background:var(--pastry-action);color:#000}
+:root[data-theme] .dessert-tabs button[aria-pressed=true]{outline:2px solid var(--highlight);outline-offset:2px}
+:root[data-theme] .beverage-photo img{background:var(--secondary-bg)}
+:root[data-theme] .photo-credit{color:var(--text-secondary)}
+:root[data-theme] .return-home{background:var(--selected-bg);color:var(--selected-text)}
+:root[data-theme] body.error-page{background:var(--error-page-bg);color:var(--error-page-text)}
+:root[data-theme] body.error-page p{color:var(--error-page-text)}
+
+/* Encabezado único: dos controles a cada lado y el logo en el centro real. */
+:root[data-theme] header{position:sticky;top:0;z-index:20;background:var(--bar-bg);color:var(--bar-text)}
+:root[data-theme=light] body[data-category=gorros]{--bar-bg:#b33636}
+:root[data-theme] header>.header-inner{min-height:100px;grid-template-columns:96px minmax(0,1fr) 96px;gap:8px}
+:root[data-theme] header .header-side{gap:8px;width:96px}
+:root[data-theme] header .header-side button{min-width:44px;width:44px;height:44px;margin:0;padding:8px;background:var(--hover-bg);color:var(--bar-text)}
+:root[data-theme] header .header-side svg,:root[data-theme] header .header-side img{width:25px;height:25px;object-fit:contain}
+:root[data-theme] header button[aria-label=Perfil] svg{fill:currentColor;stroke:none}
+:root[data-theme] header [data-theme-icon] svg{fill:none;stroke:currentColor}
+html{scroll-padding-top:116px}
+.skip-link{z-index:50}
+
+/* El panel se desliza siempre desde la derecha; la barra de cierre queda accesible. */
+:root[data-theme] dialog.menu-panel{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;width:min(420px,calc(100% - 16px));max-width:420px;border-radius:20px 0 0 20px}
+:root[data-theme] .main-menu{display:flex;flex-direction:column;gap:20px;border:0;margin:0;padding:0;background:none}
+:root[data-theme] .menu-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+:root[data-theme] .menu-group h3{font:700 14px/1.5 var(--font-body);color:var(--text-secondary);margin:4px 0}
+:root[data-theme] #panel .main-menu :is(a,button){display:flex;align-items:center;min-height:48px;width:100%;margin:0;padding:12px;border:1px solid var(--border-color);border-radius:12px;background:var(--control-bg);color:var(--text-primary);text-align:left;text-decoration:none!important;font:17px/1.4 var(--font-body);cursor:pointer}
+:root[data-theme] #panel .main-menu a[aria-current]{background:var(--selected-bg);color:var(--selected-text);border:2px solid var(--highlight)}
+.preferences-controls{display:grid;gap:12px}
+[data-theme-toggle],[data-motion-toggle]{min-width:44px;min-height:44px}
+
+/* Los enlaces informativos conservan la escritura original, sin subrayado en ningún estado. */
+:root[data-theme] footer{background:var(--bar-bg);color:var(--bar-text);gap:8px}
+:root[data-theme] footer :is(a,button),:root[data-theme] footer :is(a,button):is(:visited,:hover,:focus,:active){text-decoration:none!important}
+:root[data-theme] footer :is(a,button){display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:0;border-radius:10px;background:none;color:var(--bar-text);cursor:pointer;transition:background-color 200ms,color 200ms,transform 150ms}
+:root[data-theme] footer :is(a,button)[aria-current]{background:var(--selected-bg);color:var(--selected-text)}
+:root[data-theme] footer :is(a,button):active{background:var(--selected-bg);color:var(--selected-text);transform:scale(.98)}
+:root[data-theme] :is(button,a,input,select):focus-visible{outline:3px solid var(--highlight);outline-offset:3px}
+@media(hover:hover){
+ :root[data-theme] footer :is(a,button):hover{background:var(--hover-bg);color:#fef0d5}
+ :root[data-theme] footer :is(a,button)[aria-current]:hover{background:var(--selected-bg);color:var(--selected-text)}
+ :root[data-theme] #panel .main-menu :is(a,button):hover{background:var(--hover-bg);border-color:var(--highlight)}
+ :root[data-theme] #panel .main-menu a[aria-current]:hover{background:var(--selected-bg);color:var(--selected-text)}
+}
+@media(prefers-reduced-motion:no-preference){
+ body,article,dialog,input,header,footer{transition:background-color 250ms,color 250ms,border-color 200ms}
+ dialog[open]{animation:panel-appear 180ms ease-out}
+ dialog.menu-panel[open]{animation:drawer-enter 240ms ease-out}
+ .grid article,.hat-card,.sweet-card,#panel [role=status]{animation:panel-appear 160ms ease-out}
+ @keyframes drawer-enter{from{opacity:.8;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+ @keyframes panel-appear{from{opacity:.8;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+:root[data-motion=reduced] *,:root[data-motion=reduced] *::before,:root[data-motion=reduced] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

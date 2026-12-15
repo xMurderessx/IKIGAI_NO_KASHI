@@ -1,6 +1,8 @@
 import { readContext, writeContext } from './src/utils/catalog-context.js';
 import { initTheme } from './src/services/theme.js';
 import { trapDialogFocus } from './src/components/dialog.js';
+import {renderMenu} from './src/components/menu.js';
+import {updateFooter} from './src/components/footer.js';
 import { cover as productCover, renderCatalog } from './src/components/catalog.js';
 import { sanitizeCart, normalize, totalCents } from './src/utils/cart.js';
 import { auth, supabase } from './src/services/supabase.js';
@@ -71,7 +73,7 @@ function restoreFocus(context){
 }
 function closeVisual(){
  const context=returnContext;
- modal.close();modal.classList.remove('menu-panel');$('#menu-toggle').setAttribute('aria-expanded','false');
+ modal.close();modal.classList.remove('menu-panel');$('#menu-toggle')?.setAttribute('aria-expanded','false');updateFooter();
  returnContext=null;activePanelRoute='';restoreFocus(context);
 }
 function show(html,route='aviso'){
@@ -86,7 +88,7 @@ function show(html,route='aviso'){
  activePanelRoute=route;modal.classList.toggle('menu-panel',route==='menu');
  panel.innerHTML=html;const heading=panel.querySelector('h2');if(heading){heading.id='panel-title';heading.tabIndex=-1}
  if(!modal.open)modal.showModal();
- $('#menu-toggle').setAttribute('aria-expanded',String(route==='menu'));
+ $('#menu-toggle')?.setAttribute('aria-expanded',String(route==='menu'));updateFooter();
  if(same){modal.scrollTop=oldScroll;panel.querySelector(`[aria-label="${CSS.escape(focusedLabel||'')}"]`)?.focus({preventScroll:true})}
  else{modal.scrollTop=0;heading?.focus({preventScroll:true})}
 }
@@ -103,13 +105,14 @@ trapDialogFocus(modal);
 initTheme();
 
 function restoreRoute(){
+ updateFooter();
  const route=location.hash.slice(1);if(!route||route==='main'||route==='contacto'){ownsPanelEntry=false;if(modal.open)closeVisual();if(isCatalog){const next=new URLSearchParams(location.search).get('seccion')||'catalogo';if(next!==section){section=next;genre=search.value='';render()}}return}
  if(/^(postres|mangas|gorros)(\/[-a-z]+)?$/.test(route)){const [name,child]=route.split('/');return selectCategory(['postres','mangas','gorros'].indexOf(name),child||'catalogo',false)}
  if(/^comprar\/\d+$/.test(route))return buy(Number(route.split('/')[1]));
  if(/^agregado\/\d+$/.test(route))return cart();
  if(/^producto\/\d+$/.test(route)){const i=Number(route.split('/')[1]);if(books[i])return detail(i)}
  if(/^info\/[0-3]$/.test(route))return info(Number(route.split('/')[1]));
- if(route==='carrito')return cart();if(route==='compra')return checkout();if(route==='menu')return menu();if(route==='perfil')return profile();
+ if(route==='carrito')return cart();if(route==='compra')return checkout();if(route==='menu')return menu();if(route==='perfil')return profile();if(route==='preferencias')return preferences();
  if(route==='historial')return historyOrders();
  if(['login','register','recover'].includes(route))return accountForm(route);
  if(route==='pedidos-prueba')return demoHistory();
@@ -174,7 +177,7 @@ try{qty=sanitizeCart(JSON.parse(localStorage.ikigai||'null'),books.length)}catch
 // Inventario real pendiente; limite de demostracion: 99 unidades.
 function persistCart(next){try{localStorage.ikigai=JSON.stringify(next);return true}catch{if($('#purchase-error'))$('#purchase-error').textContent='No se pudo guardar. Habilita el almacenamiento y vuelve a intentar; tu selección se conserva.';else show('<h2>No se pudo guardar</h2><p>Habilita el almacenamiento del navegador antes de continuar.</p>');return false}}
 window.addEventListener('storage',e=>{if(e.key==='ikigai'||e.key===null){try{qty=sanitizeCart(JSON.parse(e.newValue),books.length);badge();if(location.hash==='#carrito')cart();if(location.hash==='#compra')checkout()}catch{}}})
-function badge(){const count=qty.reduce((a,b)=>a+b,0);$('#count').textContent=count||'';$('header button[aria-label^="Carrito"]').setAttribute('aria-label',`Carrito${count?' ('+count+' productos)':''}`)}
+function badge(){const count=qty.reduce((a,b)=>a+b,0);$('#count').textContent=count||'';$('header button[aria-label^="Carrito"]').setAttribute('aria-label',`Carrito${count?' ('+count+' '+(count===1?'producto':'productos')+')':''}`)}
 function change(i,n,remove=false){
  if(!Number.isInteger(i)||i<0||i>=books.length||!Number.isInteger(n))return
  const next=[...qty];next[i]=remove?0:Math.min(99,Math.max(1,next[i]+n))
@@ -221,7 +224,8 @@ async function profile(){
  }catch{show('<h2>No se pudo cargar la cuenta</h2><p>Comprueba la conexión e inténtalo de nuevo.</p><button onclick="profile()">Reintentar</button>','perfil')}
 }
 function info(i){if(i===0||i===3){location.assign(base+'sobre-nosotros.html'+(i===3?'#contacto':''));return}show(pages[i].map((t,j)=>j?'<p>'+t+'</p>':'<h2>'+t+'</h2>').join(''),`info/${i}`)}
-function menu(){show('<h2>Menú</h2><nav class="main-menu" aria-label="Menú principal">'+[['postres.html','Postres'],['lectura.html','Mangas / Lectura'],['gorros.html','Gorros'],['sobre-nosotros.html','Sobre nosotros']].map(([file,label])=>'<a href="'+base+file+'" '+(location.pathname.endsWith(file)?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav><button class="theme-toggle" data-theme-toggle data-theme-text aria-pressed="false">Modo oscuro</button>','menu')}
+function menu(){show(renderMenu(base,{ordersConfigured:Boolean(supabase)}),'menu')}
+function preferences(){show('<h2>Preferencias</h2><p>El tema y el movimiento se conservan al navegar.</p><div class="preferences-controls"><button data-theme-toggle data-theme-text aria-pressed="false">Modo claro y oscuro</button><button data-motion-toggle aria-pressed="true">Desactivar animaciones</button></div>','preferencias')}
 
 function requestOffer(kind,i){writeContext('ikigai-offer',{kind,index:i});const offer=(kind==='combos'?combos:promotions)[i];if(!offer)return;if(category!==0||section!==kind)selectCategory(0,kind,false);show('<h2>'+offer.name+'</h2><p>'+offer.description+'</p><p>Esta oferta requiere confirmar precio y disponibilidad. Actualmente no hay un canal de pedidos activo. No se ha enviado ninguna solicitud.</p><button onclick="goHome()">Volver a las ofertas</button>',`solicitud/${kind}/${i}`)}
 function demoHistory(){let orders=[];try{orders=JSON.parse(localStorage.getItem('ikigai-demo-orders')||'[]');if(!Array.isArray(orders))orders=[]}catch{}show('<h2>Pedidos de prueba</h2><p>Registros locales de este navegador. Sin cobros ni envíos.</p>'+(orders.length?orders.slice().reverse().map(o=>'<div class="cart-item"><p>'+escapeHTML(o.id)+' · '+escapeHTML(o.total)+' Bs</p><p>'+escapeHTML(o.created_at)+'</p></div>').join(''):'<p>No hay pedidos de prueba.</p>'),'pedidos-prueba')}
@@ -249,7 +253,7 @@ function confirmDemo(customer){
  try{const saved=JSON.parse(localStorage.getItem('ikigai-demo-orders')||'[]');if(!Array.isArray(saved))throw Error();if(!saved.some(o=>o.id===id))localStorage.setItem('ikigai-demo-orders',JSON.stringify([...saved,order]));}catch{return show('<h2>No se pudo registrar el pedido de prueba</h2><p>El carrito se conserva. Revisa el almacenamiento del navegador.</p>')}
  const next=books.map(()=>0);if(!persistCart(next))return;qty=next;badge();try{localStorage.removeItem('ikigai-pending-order');sessionStorage.removeItem('ikigai-checkout')}catch{}writeContext('ikigai-confirmation',{id,total:order.total});showConfirmation(order);
 }
-Object.assign(window,{buy,stepQuantity,detail,addProduct,change,cart,checkout,profile,info,menu,accountForm,logout,historyOrders,confirmDemo,resetFilters,goHome,demoHistory,selectCategory,openDesserts,requestOffer});
+Object.assign(window,{buy,stepQuantity,detail,addProduct,change,cart,checkout,profile,info,menu,preferences,accountForm,logout,historyOrders,confirmDemo,resetFilters,goHome,demoHistory,selectCategory,openDesserts,requestOffer});
 if(supabase){supabase.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY'){
  show('<h2>Nueva contraseña</h2><form id="password-form"><label>Contraseña<input type="password" name="password" minlength="8" required autocomplete="new-password"></label><button>Guardar contraseña</button></form><p id="feedback" role="status"></p>');
  $('#password-form').onsubmit=async e=>{e.preventDefault();const {error}=await supabase.auth.updateUser({password:new FormData(e.target).get('password')});$('#feedback').textContent=error?error.message:'Contraseña actualizada.'};
@@ -257,6 +261,7 @@ if(supabase){supabase.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVE
 
 window.setGenre=value=>{genre=value;render()};
 restoreRoute();
+window.addEventListener('hashchange',updateFooter);
 if(isCatalog&&!location.hash&&savedContext?.section===section)requestAnimationFrame(()=>window.scrollTo(0,savedContext.scroll||0));
 
 panel.addEventListener('click',e=>{const link=e.target.closest('.main-menu a');if(!link)return;if(link.getAttribute('aria-current')==='page'){e.preventDefault();closePanel()}else{rememberCatalog();history.replaceState(null,'',returnContext?.url||location.pathname+location.search);modal.close()}});

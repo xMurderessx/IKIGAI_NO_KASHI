@@ -14,7 +14,7 @@ button,input,select{font:inherit;color:inherit;border:0;background:none}
 button,select{cursor:pointer}
 button{min-height:44px;min-width:44px;border-radius:12px;padding:8px 12px;touch-action:manipulation}
 button:disabled{opacity:.55;cursor:not-allowed}
-@media(hover:hover){button:hover{text-decoration:underline}}
+@media(hover:hover){button:hover{filter:brightness(1.07)}}
 header button{position:relative;background:#ffffff26;width:44px;height:44px;padding:6px;border-radius:50%}
 header button:last-child{border-radius:10px;font:24px Arial}
 header svg{width:100%;height:100%}
@@ -50,7 +50,7 @@ select{max-width:100%;background:var(--red);color:white;border:0}
 .row select{max-width:58%}
 .filter-reset{margin-top:12px;border:2px solid var(--burgundy)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-evenly;border-top:5px solid var(--red);padding:12px 8px calc(12px + env(safe-area-inset-bottom));gap:0}
-footer button{padding:6px;font-size:.89em;text-decoration:underline}
+footer button{padding:6px;font-size:.89em;text-decoration:none}
 /* dvh y el botón fijo dentro del panel mantienen el cierre accesible con teclado móvil. */
 dialog{border:0;width:calc(100% - 24px);max-width:620px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;color:inherit;padding:0 20px 20px;overscroll-behavior:contain}
 dialog::backdrop{background:#28030599}
@@ -102,16 +102,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 body[data-category=postres],body[data-category=gorros]{background:var(--shop-cream)}
 body[data-category=gorros] header,body[data-category=gorros] footer{background:#b33636}
 body[data-category=postres] header,body[data-category=postres] footer{background:#780606}
-body[data-category=postres] header>div{grid-template-columns:44px minmax(0,1fr) 44px 44px}
-body[data-category=postres] header>div{min-height:clamp(110px,32.5vw,146px)}
-body[data-category=postres] header button{background:transparent}
-body[data-category=postres] header button:first-child svg{fill:none;stroke:currentColor;stroke-width:1.7}
-body[data-category=postres] #menu-toggle{font-size:32px}
 body[data-category=postres] footer,body[data-category=gorros] footer{border-top:0}
-body[data-category=postres] header button:first-child{grid-column:4;grid-row:1}
-body[data-category=postres] header button:nth-child(2){grid-column:3;grid-row:1}
-body[data-category=postres] header a{grid-column:2;grid-row:1}
-body[data-category=postres] #menu-toggle{grid-column:1;grid-row:1}
 body[data-category=postres] #catalog,body[data-category=gorros] #catalog{padding-top:4px}
 .shop-image{width:100%;height:auto;object-fit:contain;aspect-ratio:1}
 .hats-grid{display:grid;gap:22px}

@@ -30,7 +30,6 @@ body[data-category] header>.header-inner,header>.header-inner{grid-template-colu
 header .header-brand{grid-column:2;grid-row:1;justify-self:center;width:clamp(72px,23vw,128px)}
 header .header-side button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:8px;flex:none}
 header .header-side svg,header .header-side img{width:25px;height:auto;max-height:26px}
-body[data-category=postres] header button[aria-label=Perfil] svg{fill:none;stroke:currentColor;stroke-width:1.7}
 dialog.menu-panel{max-width:420px;width:calc(100% - 32px)}
 .main-menu{gap:12px}
 .main-menu a{min-height:52px;display:flex;align-items:center;padding:12px;font-size:18px}
@@ -72,9 +71,6 @@ button:active:not(:disabled),a.button-link:active,.entrance-links a:active{trans
 @media(min-width:1100px){.hero{max-width:960px;margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(0,42%)}}
 @media(max-width:360px){footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}footer a{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-.reading-links{gap:4px;padding:3px}
-.reading-links a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none;color:var(--blood);padding:8px}
-.reading-links a[aria-current=page]{background:var(--blood);color:white}
 .photo-credit{display:block;font:14px/1.5 var(--font-body);color:var(--pastry-brown)}
 .photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 .beverage-photo{max-width:640px;margin:24px auto;font:16px/1.5 var(--font-body)}

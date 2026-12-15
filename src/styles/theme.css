@@ -1,24 +1,2 @@
-/* El modo claro mantiene las paletas originales. Oscuro conserva los colores de marca. */
-:root[data-theme=dark]{color-scheme:dark;--ink:#fef0d5;--surface:#231c20;--muted:#e4cfbe}
-:root[data-theme=dark] body:not(.entrance):not(.error-page){background:#121012;color:var(--ink)}
-:root[data-theme=dark] article:not(.sweet-card):not(.offer-card),:root[data-theme=dark] dialog,:root[data-theme=dark] .dialog-toolbar,:root[data-theme=dark] .notice{background:var(--surface);color:var(--ink)}
-:root[data-theme=dark] .info,:root[data-theme=dark] .info p,:root[data-theme=dark] #panel p,:root[data-theme=dark] .about-page p{color:var(--ink)}
-:root[data-theme=dark] input,:root[data-theme=dark] .reading-links{background:#211a17;color:var(--ink);border-color:#dca7a7}
-:root[data-theme=dark] input::placeholder{color:var(--muted);opacity:1}
-:root[data-theme=dark] .reading-links a,:root[data-theme=dark] .main-menu a{color:var(--ink)}
-:root[data-theme=dark] .main-menu a{border-color:#dca7a7}
-:root[data-theme=dark] .main-menu a[aria-current=page]{background:var(--blood);color:white}
-:root[data-theme=dark] .dessert-title,:root[data-theme=dark] .dessert-group,:root[data-theme=dark] .shop-back{color:var(--ink)}
-:root[data-theme=dark] .field-error,:root[data-theme=dark] .pastry-search summary{color:#ffb3b3}
-:root[data-theme=dark] #clear-search{color:var(--ink)}
-:root[data-theme=dark] .pastry-search summary{border-color:#dca7a7}
-:root[data-theme=dark] .sweet-card p,:root[data-theme=dark] .hat-info p{color:var(--pastry-brown)}
-[data-theme-toggle]{min-height:44px;min-width:44px}
-#panel .theme-toggle{margin-top:16px;border:1px solid var(--blood)}
-@media(prefers-reduced-motion:no-preference){
- body,article,dialog,input{transition:background-color 180ms,color 180ms,border-color 180ms}
- .grid article,.hat-card,.sweet-card{animation:panel-appear 160ms ease-out}
- #panel [role=status]{animation:panel-appear 180ms ease-out}
- dialog[open]{animation:panel-appear 180ms ease-out}
- @keyframes panel-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-}
+/* Entrada compatible; colores e interacciones centralizados en temas.css. */
+@import './temas.css';
