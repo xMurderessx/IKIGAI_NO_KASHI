@@ -1,0 +1,10 @@
+{
+  "engine": "PostgreSQL local en memoria (PGlite). NO Supabase remoto.",
+  "status": "APROBADO",
+  "migrations": "Aplicadas y repetidas sin pérdida del perfil legado",
+  "catalog": 29,
+  "rls": "Usuarios A/B aislados en perfiles, favoritos, carrito, pedidos, detalles y objetos privados; anónimo sin acceso",
+  "orderTotal": 130,
+  "idempotency": "Mismo identificador; un solo pedido",
+  "priceTampering": "Rechazado; transacción revertida"
+}

@@ -2,6 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { verifyUX } from './ux-flows.js';
 import { verifyMedia } from './media-browser.js';
+import {verifyAccounts} from './accounts-browser.js';
 import { mkdir,writeFile } from 'node:fs/promises';
 const base=process.env.TEST_URL||'http://127.0.0.1:5173/IKIGAI_NO_KASHI/';
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),headless:true});
@@ -35,6 +36,7 @@ try{
   const response=await p.goto(base+'ruta/inexistente.html');assert.equal(response.status(),404);await expect(p.locator('main')).toContainText('Ha ocurrido un error');await p.getByRole('link',{name:'Volver al inicio',exact:true}).click();await expect(p.locator('.entrance-links a')).toHaveCount(3);
   await verifyUX(p,{width,height,base});
   await verifyMedia(p,{width,height,base});
+  await verifyAccounts(p,{width,height,base});
   assert.deepEqual(errors,[]);results.push({width,height,status:'OK',sharedCart:130,errors});console.log(`${width}×${height}: multipágina, menú, carrito 130 Bs y 404 OK`);await c.close();
  }
  const offline=await browser.newContext({javaScriptEnabled:false});const page=await offline.newPage();await page.goto(base);await expect(page.locator('.entrance-links a')).toHaveCount(3);await page.getByRole('link',{name:'Postres',exact:true}).click();await expect(page.locator('.dessert-group')).toHaveCount(4);await offline.close();

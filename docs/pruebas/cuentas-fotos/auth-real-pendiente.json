@@ -1,0 +1,6 @@
+{
+  "type": "Supabase real",
+  "status": "PENDIENTE",
+  "checks": [],
+  "reason": "Falta configurar el proyecto exclusivo y dos cuentas dedicadas de prueba. No se ejecutaron solicitudes de Auth, Storage ni base de datos."
+}

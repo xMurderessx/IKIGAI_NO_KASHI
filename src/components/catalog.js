@@ -21,7 +21,7 @@ function card(i,hero,images){
 export function renderCatalog({category=1,query='',genre='',images=defaultImages,section='catalogo',extraImages}={}){
  if(category!==1)return renderExtras({category,query,section,extraImages});
  const q=normalize(query.trim()),featured=!q&&!genre;
- const results=books.map((_,i)=>i).filter(i=>(!featured||i)&&normalize(books[i].slice(0,3).join(' ')+' mangas').includes(q)&&books[i][2].includes(genre));
+ const results=books.map((_,i)=>i).filter(i=>(!featured||i)&&normalize(books[i].slice(0,3).join(' ')+' mangas lecturas lectura libros').includes(q)&&books[i][2].includes(genre));
  const genres=[...new Set(books.flatMap(b=>b[2].split(' · ')))];
  return {count:results.length+(featured?1:0),html:(featured?card(0,true,images):'')+`<div class="row"><h2>${featured?'Populares':'Resultados'}</h2><select aria-label="Géneros" onchange="setGenre(this.value)"><option value="">Todos los géneros</option>${genres.map(g=>'<option '+(genre===g?'selected':'')+'>'+g+'</option>').join('')}</select></div><div class="grid">${results.map(i=>card(i,false,images)).join('')||'<p class="notice">Sin coincidencias</p>'}</div>`+(q||genre?'<button class="filter-reset" onclick="resetFilters()">Limpiar filtros</button>':'')};
 }

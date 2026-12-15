@@ -1,0 +1,19 @@
+{
+  "backend": "Respuestas HTTP controladas. NO es una conexión Supabase real.",
+  "duplicateLogin": "1 solicitud",
+  "registration": {
+    "registrations": 1,
+    "usernameConflict": "Bloqueado antes del alta",
+    "emailConfirmation": "Aviso comprobado"
+  },
+  "profileUpdates": 1,
+  "uploads": 4,
+  "rollbackFiles": 2,
+  "saveFailure": "Selección conservada, limpieza de archivos no referenciados y reintento OK",
+  "crop": "WebP local",
+  "previewBeforeSave": "OK",
+  "rememberSession": "SessionStorage y localStorage del SDK según elección",
+  "favorites": "Añadir/quitar mediante API de prueba",
+  "secondContext": "Perfil recuperado de API controlada",
+  "errors": []
+}

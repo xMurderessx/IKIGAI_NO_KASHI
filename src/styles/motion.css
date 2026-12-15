@@ -1,0 +1,14 @@
+.brand-loader{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;pointer-events:none;transition:opacity 200ms}
+.brand-loader img{width:clamp(180px,52vw,300px);height:auto;animation:ink-write 1.1s ease-out,ink-breathe 1.5s ease-in-out 1.1s infinite}
+.brand-loader span{width:min(45vw,200px);height:2px;background:#cc0000;transform-origin:left;animation:ink-line 1.2s ease-out}
+.brand-loader.loading-finished{opacity:0}.brand-loader-brief{height:4px;bottom:auto;background:#780606}.brand-loader-brief img{display:none}.brand-loader-brief span{width:100%;height:4px}
+@keyframes ink-write{0%{clip-path:inset(0 100% 50% 0);opacity:.4;transform:scale(.97)}45%{clip-path:inset(0 0 50% 0)}100%{clip-path:inset(0);opacity:1;transform:scale(1)}}
+@keyframes ink-breathe{50%{opacity:.85;transform:scale(1.02)}}@keyframes ink-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+button,a{transition:background-color 200ms,color 200ms,transform 180ms}button:active,.button-link:active{transform:scale(.98)}
+.grid article,.hat-card,.sweet-card{transition:box-shadow 180ms}.grid img,.hat-photo img,.sweet-card img{transition:transform 220ms}
+#menu-toggle{transition:transform 220ms}#menu-toggle[aria-expanded=true]{transform:rotate(90deg)}.menu-closing{animation:drawer-close 200ms ease-in!important}
+@keyframes drawer-close{to{opacity:0;transform:translateX(100%)}}
+[data-theme-icon] svg{transition:transform 220ms}[data-theme-icon][aria-pressed=true] svg{transform:rotate(30deg)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){:root[data-motion=full] button:hover,:root[data-motion=full] .entrance-links a:hover{transform:scale(1.02)}:root[data-motion=full] .grid article:hover,:root[data-motion=full] .hat-card:hover,:root[data-motion=full] .sweet-card:hover{box-shadow:0 3px 10px #0002}:root[data-motion=full] .grid article:hover img,:root[data-motion=full] .hat-photo:hover img{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.brand-loader{display:none}}
+:root[data-motion=reduced] .brand-loader{display:none}

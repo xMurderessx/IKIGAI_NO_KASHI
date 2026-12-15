@@ -1,5 +1,7 @@
 # IKIGAI NO KASHI
 
+**Cuentas y perfiles (revisión vigente):** [diagnóstico, configuración exclusiva de Supabase, fotos y pruebas](docs/CUENTAS-SUPABASE.md). Falta crear/conectar `ikigai-no-kashi`; no se utilizó Burgerhaus & Café. La interfaz completa está preparada, pero no se afirma que Auth, correo o Storage reales funcionen sin configurar y probar ese proyecto.
+
 **Revisión vigente:** [portada manga, encabezado común y tema global](docs/NAVEGACION-TEMA-MANGA.md). La portada no tiene Play ni hamburguesa; los tres catálogos comparten el encabezado y el menú lateral derecho. El tema y la desactivación de animaciones se conservan entre páginas. Los seis HTML contienen contenido real y funcionan también sin procesarlos mediante Vite; [diagnóstico del arranque](docs/ARRANQUE-VIDEO-TEMA.md).
 
 Última revisión de botones, navegación y composición: [informe y tabla de comprobaciones](docs/AJUSTES-VISUALES-UX.md), con [capturas finales de móvil y PC](docs/capturas/ajustes-ux/).
@@ -53,7 +55,7 @@ El catálogo contiene cuatro mangas, 18 postres y siete gorras. Postres y Gorros
 
 La fuente confirmada de Postres es MUSASHI. Faltan los archivos autorizados EDO, Amanojaku y Musashi; sus alternativas temporales son configurables en src/styles/global.css. Satoshi utiliza la distribución web oficial de Fontshare, con Inter como respaldo local. Darumadrop One y Nanum son alternativas temporales; sus licencias están en src/assets/fonts y OFL.txt.
 
-El carrito usa `localStorage` (`ikigai`). Los pedidos son **locales y de prueba**, sin cobro ni envío: `ikigai-demo-orders`. El borrador de compra usa `sessionStorage`. No introduzcas datos sensibles en la demostración. No se solicitan tarjetas ni CVV.
+El carrito invitado usa `localStorage` (`ikigai`). Los pedidos son **de prueba**, sin cobro ni envío: `ikigai-demo-orders` para invitados. Con Supabase configurado y las migraciones aplicadas, se prepara sincronización de carrito por usuario y registro remoto mediante `ikigai_record_demo_order`. El borrador usa `sessionStorage`. No se solicitan tarjetas ni CVV.
 
 `npm run optimize` regenera las portadas y fuentes. Se conservan PNG, TTF y WebP completos sin pérdida. Las variantes de pantalla usan WebP de calidad 95. Nanum tiene una variante latina de 18,6 KB y respaldo completo para otros caracteres; el aspecto tipográfico se conserva. La licencia está en OFL.txt. El componente compartido `src/components/catalog.js` genera tanto el HTML inicial como los resultados del buscador para evitar duplicación y saltos de contenido.
 
@@ -63,13 +65,13 @@ Conecta el plugin Figma desde ChatGPT con una cuenta que tenga permiso de lectur
 
 ## Conectar Supabase
 
-1. Crea un proyecto de **pruebas**. Copia `.env.example` a `.env`.
-2. Completa `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` con la URL y clave pública. Nunca uses `service_role` ni claves secretas. Reinicia Vite.
-3. Activa Email/Password en Authentication. Configura Site URL y Redirect URLs para desarrollo y para tu futura URL de Pages. La recuperación utiliza la URL de inicio con `#password`.
-4. Revisa `supabase/schema.sql` antes de ejecutarlo en un proyecto nuevo. No fue ejecutado ni validado en PostgreSQL. No se debe aplicar automáticamente sobre tablas existentes.
-5. Los formularios preparados usan Supabase Auth para registro, login, recuperación, actualización de contraseña, nombre en metadatos y logout. El SDK gestiona la sesión. Falta probarlos con correo real y dos usuarios.
-6. El historial consulta `orders` y depende de RLS. El esquema prepara perfiles, categorías, géneros, productos, inventario, pedidos, detalles y comentarios. El perfil actual utiliza metadatos de Auth; aún no sincroniza `profiles`.
-7. `place_test_order` prepara pedidos transaccionales con precios del servidor, control de stock y clave de reintento. **La interfaz todavía registra compras locales y no llama a esta función**. Falta cargar el catálogo confirmado, conectarlo y probar pedidos/RLS.
+1. Crear/conectar el proyecto exclusivo **ikigai-no-kashi** siguiendo [esta guía](docs/CUENTAS-SUPABASE.md). No utilizar la base, URL ni credenciales de Burgerhaus & Café.
+2. Completar URL, publishable key y project ref en `.env` y en las variables de GitHub Actions. `.env` permanece excluido. Una configuración parcial o una clave administrativa impide compilar.
+3. En la base nueva, revisar y ejecutar `supabase/schema.sql`, las dos migraciones de `supabase/migrations/` y `supabase/seed.sql`, en ese orden. Las migraciones fueron ejecutadas y comprobadas en PostgreSQL local en memoria; esto no equivale a haberlas aplicado en Supabase remoto.
+4. Configurar Email/Password, confirmación, redirecciones a `lectura.html` y SMTP para correos generales. No desactivar la confirmación para aparentar una prueba correcta.
+5. El SDK gestiona tokens con sessionStorage o localStorage según Recordarme; nunca se guardan contraseñas. `profiles`, favoritos y Storage privado están preparados para persistencia por usuario, sujetos a RLS.
+6. `npm run test:auth:real` requiere el proyecto confirmado y dos cuentas dedicadas. Sin ellas registra PENDIENTE. `npm run test:account-ui` usa respuestas controladas y se identifica como NO Supabase real. Consulta la guía para repetirlas sin confundir resultados.
+7. `ikigai_record_demo_order` registra pedidos de prueba con total del servidor e idempotencia; no cobra ni toca inventario. La migración conserva la definición antigua de `place_test_order`, pero revoca su ejecución desde el navegador porque descontaba inventario.
 
 Referencias: [Auth por contraseña](https://supabase.com/docs/guides/auth/passwords), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security).
 

@@ -14,14 +14,17 @@
     "test:production": "node scripts/test-production.js",
     "prepare:static": "node scripts/prepare-static.js",
     "predev": "npm run prepare:static",
-    "prebuild": "npm run prepare:static",
+    "prebuild": "node scripts/prepare-static.js production",
     "start": "npm run dev -- --open",
-    "test:static": "node scripts/test-static.js"
+    "test:static": "node scripts/test-static.js",
+    "test:account-ui": "node tests/account-ui-mock.js",
+    "test:auth:real": "node tests/auth-real.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@playwright/test": "^1.50.0",
     "esbuild": "^0.25.12",
     "lighthouse": "^13.8.0",

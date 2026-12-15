@@ -30,6 +30,6 @@ export async function verifyUX(p,{width,height,base}){
  await p.setViewportSize({width:height,height:width});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await p.setViewportSize({width,height});
  await p.evaluate(()=>document.documentElement.style.zoom='1.25');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await p.evaluate(()=>document.documentElement.style.zoom='1');
  for(const label of ['TERMS','PRIVACY']){const control=p.getByRole('button',{name:label,exact:true});await control.click();await expect(p.locator('#panel p').first()).not.toBeEmpty();await p.keyboard.press('Escape');await expect(p.locator('dialog')).not.toBeVisible();await expect(control).toBeFocused()}
- await p.getByRole('button',{name:'Perfil',exact:true}).click();await expect(p.locator('#panel')).toContainText('seguir comprando');await p.keyboard.press('Escape');await expect(p.locator('dialog')).not.toBeVisible();
+ await p.getByRole('button',{name:'Perfil',exact:true}).click();await expect(p.locator('#panel h2')).toHaveText('Iniciar sesión');await p.keyboard.press('Escape');await expect(p.locator('dialog')).not.toBeVisible();
  await p.locator('#menu-toggle').click();await p.locator('#close').focus();await p.keyboard.press('Shift+Tab');await expect(p.locator('#panel [data-motion-toggle]')).toBeFocused();await p.keyboard.press('Tab');await expect(p.locator('#close')).toBeFocused();await p.keyboard.press('Escape');await expect(p.locator('#menu-toggle')).toBeFocused();
 }

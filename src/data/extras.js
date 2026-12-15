@@ -13,7 +13,7 @@ export const desserts=[
  ['Mochi de durazno','mochis',10,'mochi-durazno'],['Mochi de mora','mochis',10,'mochi-mora'],
  ['Mochi de chocolate','mochis',10,'mochi-chocolate'],['Mochi de maracuyá','mochis',10,'mochi-maracuya'],
  ['Taiyaki de chocolate','taiyaki',5,'taiyaki-chocolate'],['Taiyaki de dulce de leche','taiyaki',5,'taiyaki-dulce-leche'],
- // Matcha sigue pendiente de fotografía verificable; la ilustración de categoría se conserva.
+ // Sin fotografía verificable de esta variante: se muestra un estado pendiente, nunca otra comida.
  ['Taiyaki de matcha','taiyaki',5,'taiyaki'],['Taiyaki anko','taiyaki',5,'taiyaki-anko'],
  ['Dorayaki anko','dorayaki',12,'dorayaki-anko'],['Dorayaki con chocolate','dorayaki',12,'dorayaki-chocolate'],
  ['Dorayaki con crema de pistacho','dorayaki',12,'dorayaki-pistacho'],['Dorayaki de frutas','dorayaki',12,'dorayaki-frutas'],
@@ -21,12 +21,12 @@ export const desserts=[
  ['Dango anko','dango',15,'dango-anko'],['Dango kusa','dango',15,'dango-kusa'],
 ].map(([name,group,price,image])=>({name,group,price,image}));
 export const dessertGroups=[
- {id:'mochis',name:'Mochis',image:'mochis'},{id:'taiyaki',name:'Taiyaki',image:'taiyaki'},
- {id:'dorayaki',name:'Dorayaki',image:'dorayaki'},{id:'dango',name:'Dango',image:'dango'},
+ {id:'mochis',name:'Mochis',image:'categoria-mochis'},{id:'taiyaki',name:'Taiyaki',image:'categoria-taiyaki'},
+ {id:'dorayaki',name:'Dorayaki',image:'categoria-dorayaki'},{id:'dango',name:'Dango',image:'categoria-dango'},
 ];
 export const drinkGroups=[
- {id:'cafes',name:'Cafés',image:'cafes'},{id:'tes',name:'Tés',image:'tes'},
- {id:'jugos',name:'Jugos de frutas',image:'jugos'},{id:'frappes',name:'Frappés fríos',image:'frappes'},
+ {id:'cafes',name:'Cafés',image:'cafe-foto'},{id:'tes',name:'Tés',image:'te-foto'},
+ {id:'jugos',name:'Jugos de frutas',image:'jugo-foto'},{id:'frappes',name:'Frappés fríos',image:'frappe-foto'},
 ];
 export const promotions=[
  {name:'Dulce cumpleaños',description:'Celebra tu día al estilo Ikigai. Recibe un beneficio especial en tu cumpleaños para disfrutar de un postre delicioso y crear recuerdos inolvidables.'},

@@ -5,6 +5,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 // Pruebas de la portada decorativa, el encabezado común y las preferencias globales.
 export async function verifyMedia(p,{base,width,height}){
  if(![390,1440].includes(width))return;
+ const configured=await p.evaluate(()=>Boolean(JSON.parse(document.querySelector('#ikigai-public-config')?.textContent||'{}').VITE_SUPABASE_URL));
  await mkdir('test-results/media',{recursive:true});
  await p.evaluate(()=>{localStorage.setItem('ikigai-theme','light');localStorage.removeItem('ikigai-motion')});
  await p.goto(base);
@@ -52,7 +53,7 @@ export async function verifyMedia(p,{base,width,height}){
   await p.screenshot({path:`test-results/media/${file}-oscuro-${width}.png`,fullPage:true,animations:'disabled'});
  }
  await p.goto(base+'lectura.html');
- for(const [label,route]of [['Términos y condiciones (TERMS)','info/1'],['Política de privacidad (PRIVACY)','info/2'],['Mi cuenta','perfil'],['Carrito de compras','carrito'],['Mis pedidos de prueba','pedidos-prueba']]){
+ for(const [label,route]of [['Términos y condiciones (TERMS)','info/1'],['Política de privacidad (PRIVACY)','info/2'],['Mi cuenta','login'],['Carrito de compras','carrito'],configured?['Mis pedidos','login']:['Mis pedidos de prueba','pedidos-prueba']]){
   await p.locator('#menu-toggle').click();await p.locator('.main-menu').getByRole('button',{name:label,exact:true}).click();
   await expect(p.locator('dialog')).not.toHaveClass(/menu-panel/);await expect(p).toHaveURL(new RegExp('#'+route+'$'));
   await expect(p.locator('#panel h2')).not.toBeEmpty();await p.keyboard.press('Escape');

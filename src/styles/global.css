@@ -1,6 +1,17 @@
 @import '../../style.css';
 @import './theme.css';
 @import './satoshi.css';
+@import './account.css';
+@import './motion.css';
+.search-box{display:flex;align-items:center;gap:4px;position:relative;margin:16px 0 18px;border:2px solid var(--border-color);border-radius:16px;background:var(--control-bg)}
+:root[data-theme] .search-box #search{border:0;background:transparent;min-width:0;flex:1;padding:10px 2px;font-size:18px;width:auto}
+:root[data-theme] .search-box button{position:static;flex:none;width:44px;height:44px;padding:10px;margin:0;background:transparent;color:var(--border-color)}
+:root[data-theme=dark] .search-box button{color:var(--text-primary)}
+.search-submit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.search-box button[hidden]{display:none}.search-box input::-webkit-search-cancel-button{display:none}
+.search-submit{display:grid;place-items:center;line-height:1}
+.product-gallery img{width:auto;max-width:100%;max-height:75vh;height:auto;object-fit:contain;margin:auto}
+.dessert-group img.shop-image{padding:0;object-fit:cover;object-position:center;border:8px solid var(--pastry-circle);border-radius:50%}
+.photo-pending{aspect-ratio:1;display:grid;place-content:center;text-align:center;padding:16px;border:1px dashed var(--border-color);border-radius:16px;background:var(--secondary-bg);color:var(--text-secondary);font:16px/1.5 var(--font-body)}.photo-sources{margin-top:24px;font:14px/1.5 var(--font-body)}.photo-sources summary{min-height:44px;cursor:pointer}.photo-sources a{color:inherit}
 .cover-picture{display:contents}
 .cover-picture>source{display:none}
 #panel .cover{margin-bottom:16px}

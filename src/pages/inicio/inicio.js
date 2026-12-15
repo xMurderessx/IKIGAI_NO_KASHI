@@ -1,4 +1,6 @@
 import {initTheme} from '../../services/preferences.js';
 import {initEntranceVideo} from '../../services/entrance-video.js';
+import {initLoadingLogo} from '../../services/motion.js';
 initTheme();
 initEntranceVideo();
+initLoadingLogo();

@@ -25,6 +25,8 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROJECT_REF: ${{ vars.VITE_SUPABASE_PROJECT_REF }}
+          IKIGAI_REQUIRE_SUPABASE: ${{ vars.IKIGAI_REQUIRE_SUPABASE }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:static
         env:

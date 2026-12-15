@@ -1,5 +1,7 @@
 -- Propuesta para un proyecto NUEVO de pruebas. Revisar antes de ejecutar.
 -- No se ha ejecutado contra ninguna base de datos.
+-- En el proyecto nuevo IKIGAI ejecutar después migrations/20261214_profiles.sql,
+-- migrations/20261214_commerce.sql y seed.sql. No utilizar la base de Burgerhaus.
 begin;
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
