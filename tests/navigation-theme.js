@@ -84,7 +84,7 @@ export async function verifyMedia(p,{base,width,height}){
  await expect(p.locator('html')).toHaveAttribute('data-motion','reduced');
  await expect(p.locator('video')).not.toHaveAttribute('src',/./);
  await expect(p.locator('.entrance-brand img')).toBeVisible();
- await p.getByRole('link',{name:'Preferencias de movimiento',exact:true}).focus();await p.keyboard.press('Enter');
+ await p.getByRole('link',{name:'Lecturas',exact:true}).click();await p.goto(base+'lectura.html#preferencias');
  await expect(p.locator('#panel h2')).toHaveText('Preferencias');
  await p.locator('#panel [data-motion-toggle]').click();await p.keyboard.press('Escape');
  await p.locator('.header-brand').click();
@@ -101,7 +101,8 @@ export async function verifyMedia(p,{base,width,height}){
    await q.goto(base+'404.html');await expect(q.locator('html')).toHaveAttribute('data-theme','light');
   }else{
    await expect(q.locator('video')).not.toHaveClass(/is-playing/);
-   await expect(q.locator('.entrance-media img')).toBeVisible();
+   if(scenario==='movimiento-reducido'){await expect(q.locator('.entrance-media picture img')).toBeVisible();await expect(q.locator('.manga-sheets')).toBeHidden()}
+   else{await expect(q.locator('.manga-sheets')).toBeVisible();await expect.poll(()=>q.locator('.manga-leaf').first().evaluate(el=>el.getAnimations()[0]?.playState)).toBe('running')}
    if(scenario!=='autoplay-bloqueado')await expect(q.locator('video')).not.toHaveAttribute('src',/./);
   }
   await c.close();

@@ -1,0 +1,25 @@
+{
+  "base": "http://127.0.0.1:4178/IKIGAI_NO_KASHI/",
+  "evidence": [
+    {
+      "width": 390,
+      "file": "docs/videos/portada-hojas/inicio-390.mp4",
+      "source": "Grabación real de Playwright, recortada entre los segundos 4 y 20",
+      "condition": "MP4 abortado durante toda la prueba",
+      "seconds": 16,
+      "minScreenDifference": 4.700737847222222,
+      "meanScreenDifference": 9.946838831018518,
+      "softwareDecode": true
+    },
+    {
+      "width": 1440,
+      "file": "docs/videos/portada-hojas/inicio-1440.mp4",
+      "source": "Grabación real de Playwright, recortada entre los segundos 4 y 20",
+      "condition": "MP4 abortado durante toda la prueba",
+      "seconds": 16,
+      "minScreenDifference": 8.263129340277779,
+      "meanScreenDifference": 10.599891493055555,
+      "softwareDecode": true
+    }
+  ]
+}

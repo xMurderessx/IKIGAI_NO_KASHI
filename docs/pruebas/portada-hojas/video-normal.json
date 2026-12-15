@@ -1,0 +1,633 @@
+{
+  "base": "http://127.0.0.1:4176/IKIGAI_NO_KASHI/",
+  "softwareDecode": true,
+  "method": "64 segundos reales por tamaño; currentTime, fotogramas del compositor, opacidad y grabación del navegador. Píxeles de la grabación analizados después.",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "secondsObserved": 65.049,
+      "observationSeconds": 64.467,
+      "samples": [
+        {
+          "time": 2.1165,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 2.01
+        },
+        {
+          "time": 4.1293,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 4.023
+        },
+        {
+          "time": 6.1444,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 6.042
+        },
+        {
+          "time": 8.1599,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 8.054
+        },
+        {
+          "time": 10.181,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 10.077
+        },
+        {
+          "time": 0.1865,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 12.094
+        },
+        {
+          "time": 2.1963,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 14.104
+        },
+        {
+          "time": 4.205,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 16.112
+        },
+        {
+          "time": 6.2176,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 18.128
+        },
+        {
+          "time": 8.2295,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 20.137
+        },
+        {
+          "time": 10.2469,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 22.155
+        },
+        {
+          "time": 0.2483,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 24.172
+        },
+        {
+          "time": 2.2605,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 26.186
+        },
+        {
+          "time": 4.2808,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 28.204
+        },
+        {
+          "time": 6.2992,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 30.223
+        },
+        {
+          "time": 8.3108,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 32.234
+        },
+        {
+          "time": 10.326,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 34.25
+        },
+        {
+          "time": 0.328,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 36.269
+        },
+        {
+          "time": 2.3489,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 38.289
+        },
+        {
+          "time": 4.3656,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 40.306
+        },
+        {
+          "time": 6.3797,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 42.32
+        },
+        {
+          "time": 8.3975,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 44.337
+        },
+        {
+          "time": 10.4169,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 46.357
+        },
+        {
+          "time": 0.4196,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 48.372
+        },
+        {
+          "time": 2.4371,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 50.39
+        },
+        {
+          "time": 4.452,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 52.405
+        },
+        {
+          "time": 6.4644,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 54.417
+        },
+        {
+          "time": 8.4754,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 56.428
+        },
+        {
+          "time": 10.4831,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 58.436
+        },
+        {
+          "time": 0.4824,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 60.451
+        },
+        {
+          "time": 2.4924,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 62.461
+        },
+        {
+          "time": 4.4987,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 64.467
+        }
+      ],
+      "stats": {
+        "loops": 5,
+        "frames": 1546,
+        "last": 4.4773,
+        "mediaTime": 4.5,
+        "duration": 12,
+        "width": 540,
+        "height": 960,
+        "muted": true,
+        "loop": true,
+        "inline": true,
+        "src": "http://127.0.0.1:4176/IKIGAI_NO_KASHI/inicio/videos/manga-mobile.mp4?v=loop12-20261215"
+      },
+      "foreground": "Logo y enlaces sin cambios de posición",
+      "resume": "Visibility API controlada y regreso mediante Atrás aprobados",
+      "recording": "test-results/video-continuo/grabacion-390.webm",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "secondsObserved": 65.127,
+      "observationSeconds": 64.421,
+      "samples": [
+        {
+          "time": 2.2675,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 2.027
+        },
+        {
+          "time": 4.2889,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 4.047
+        },
+        {
+          "time": 6.2977,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 6.056
+        },
+        {
+          "time": 8.3065,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 8.065
+        },
+        {
+          "time": 10.3276,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 10.086
+        },
+        {
+          "time": 0.3251,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 12.1
+        },
+        {
+          "time": 2.3454,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 14.12
+        },
+        {
+          "time": 4.355,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 16.13
+        },
+        {
+          "time": 6.3634,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 18.138
+        },
+        {
+          "time": 8.3759,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 20.15
+        },
+        {
+          "time": 10.384,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 22.158
+        },
+        {
+          "time": 0.3784,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 24.173
+        },
+        {
+          "time": 2.3878,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 26.182
+        },
+        {
+          "time": 4.4007,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 28.195
+        },
+        {
+          "time": 6.4103,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 30.205
+        },
+        {
+          "time": 8.4202,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 32.215
+        },
+        {
+          "time": 10.4304,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 34.225
+        },
+        {
+          "time": 0.4112,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 36.236
+        },
+        {
+          "time": 2.4257,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 38.25
+        },
+        {
+          "time": 4.4423,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 40.267
+        },
+        {
+          "time": 6.4642,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 42.289
+        },
+        {
+          "time": 8.48,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 44.305
+        },
+        {
+          "time": 10.4973,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 46.322
+        },
+        {
+          "time": 0.4791,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 48.33
+        },
+        {
+          "time": 2.4925,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 50.344
+        },
+        {
+          "time": 4.5092,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 52.36
+        },
+        {
+          "time": 6.5203,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 54.371
+        },
+        {
+          "time": 8.5299,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 56.378
+        },
+        {
+          "time": 10.5382,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 58.386
+        },
+        {
+          "time": 0.5201,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 60.399
+        },
+        {
+          "time": 2.5282,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 62.408
+        },
+        {
+          "time": 4.5418,
+          "paused": false,
+          "opacity": "1",
+          "visibility": "visible",
+          "posterVisibility": "hidden",
+          "state": "playing",
+          "wallSeconds": 64.421
+        }
+      ],
+      "stats": {
+        "loops": 5,
+        "frames": 1256,
+        "last": 4.4947,
+        "mediaTime": 4.5,
+        "duration": 12,
+        "width": 1280,
+        "height": 720,
+        "muted": true,
+        "loop": true,
+        "inline": true,
+        "src": "http://127.0.0.1:4176/IKIGAI_NO_KASHI/inicio/videos/manga-desktop.mp4?v=loop12-20261215"
+      },
+      "foreground": "Logo y enlaces sin cambios de posición",
+      "resume": "Visibility API controlada y regreso mediante Atrás aprobados",
+      "recording": "test-results/video-continuo/grabacion-1440.webm",
+      "errors": []
+    }
+  ]
+}

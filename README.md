@@ -91,6 +91,8 @@ Referencia: [publicación estática con Vite](https://vite.dev/guide/static-depl
 
 ## Video continuo de manga
 
+La portada incluye ahora hojas CSS independientes del video. Se mueven automáticamente aunque falle el MP4, se bloquee autoplay o no ejecute JavaScript. Los accesos tienen forma de cápsula y la composición se adapta también al celular horizontal. Consulta [la revisión vigente de portada](docs/PORTADA-HOJAS-Y-BOTONES.md). `npm run test:entrance` comprueba más de 64 segundos por tamaño con todos los MP4 bloqueados, además del responsive, las interacciones y movimiento reducido.
+
 La revisión vigente utiliza dos MP4 H.264 locales de 12 segundos y 24 FPS, sin audio. Las hojas se renderizan como geometría 3D deformable, con ilustraciones originales, luces, sombras y trayectorias periódicas. El centro queda oscuro para el logo y los enlaces HTML. No hay botón Play ni controles nativos. El póster WebP se mantiene cuando hay movimiento reducido, ahorro de datos o autoplay bloqueado.
 
 `npm run test:video` inicia preview, observa 64 segundos reales por formato y guarda grabaciones WebM y métricas en `test-results/video-continuo/`. También acepta `TEST_URL` para comprobar GitHub Pages. Requiere el codificador de Playwright: `npx playwright install ffmpeg` si falta en Windows. En CI se instala con Chromium y se ejecuta antes del despliegue.

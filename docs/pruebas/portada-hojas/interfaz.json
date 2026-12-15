@@ -1,0 +1,329 @@
+{
+  "base": "http://127.0.0.1:4178/IKIGAI_NO_KASHI/",
+  "results": [
+    {
+      "width": 320,
+      "height": 568,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 20,
+          "y": 282.78125,
+          "w": 280,
+          "h": 54,
+          "radius": 9999
+        },
+        {
+          "x": 20,
+          "y": 352.78125,
+          "w": 280,
+          "h": 54,
+          "radius": 9999
+        },
+        {
+          "x": 20,
+          "y": 422.78125,
+          "w": 280,
+          "h": 54,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 21.59375,
+          "y": 428.734375,
+          "w": 316.796875,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 21.59375,
+          "y": 502.734375,
+          "w": 316.796875,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 21.59375,
+          "y": 576.734375,
+          "w": 316.796875,
+          "h": 56,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 25,
+          "y": 455.09100341796875,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 25,
+          "y": 531.2095947265625,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 25,
+          "y": 606,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 45,
+          "y": 505.25,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 45,
+          "y": 579.25,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 45,
+          "y": 653.25,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 214,
+          "y": 551.25,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 214,
+          "y": 625.25,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        },
+        {
+          "x": 214,
+          "y": 699.25,
+          "w": 340,
+          "h": 56,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 473,
+          "y": 347.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        },
+        {
+          "x": 473,
+          "y": 439.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        },
+        {
+          "x": 473,
+          "y": 531.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 510,
+          "y": 500.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        },
+        {
+          "x": 510,
+          "y": 592.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        },
+        {
+          "x": 510,
+          "y": 684.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 750,
+          "y": 508.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        },
+        {
+          "x": 750,
+          "y": 600.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        },
+        {
+          "x": 750,
+          "y": 692.296875,
+          "w": 420,
+          "h": 68,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 459,
+          "y": 125,
+          "w": 340,
+          "h": 54,
+          "radius": 9999
+        },
+        {
+          "x": 459,
+          "y": 195,
+          "w": 340,
+          "h": 54,
+          "radius": 9999
+        },
+        {
+          "x": 459,
+          "y": 265,
+          "w": 340,
+          "h": 54,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "width": 720,
+      "height": 450,
+      "layout": "Sin desbordamiento ni botones recortados",
+      "pills": [
+        {
+          "x": 376,
+          "y": 155,
+          "w": 320,
+          "h": 54,
+          "radius": 9999
+        },
+        {
+          "x": 376,
+          "y": 225,
+          "w": 320,
+          "h": 54,
+          "radius": 9999
+        },
+        {
+          "x": 376,
+          "y": 295,
+          "w": 320,
+          "h": 54,
+          "radius": 9999
+        }
+      ],
+      "animation": "Ocho hojas, tiempos y fases distintos",
+      "navigation": "Tres apartados y regreso por logo aprobados"
+    },
+    {
+      "scenario": "autoplay-bloqueado",
+      "status": "APROBADO"
+    },
+    {
+      "scenario": "mp4-lento",
+      "status": "APROBADO"
+    },
+    {
+      "scenario": "sin-javascript",
+      "status": "APROBADO"
+    },
+    {
+      "scenario": "preferencia-antigua-invalida",
+      "status": "APROBADO"
+    },
+    {
+      "scenario": "decodificador-congelado",
+      "status": "APROBADO"
+    },
+    {
+      "scenario": "movimiento-reducido",
+      "status": "APROBADO"
+    }
+  ]
+}

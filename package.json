@@ -22,7 +22,8 @@
     "render:manga": "node scripts/render-manga-loop.js",
     "test:video": "node scripts/test-video.js",
     "auth:supabase": "node scripts/authorize-supabase.js",
-    "check:supabase": "node scripts/check-supabase-config.js"
+    "check:supabase": "node scripts/check-supabase-config.js",
+    "test:entrance": "node scripts/test-entrance.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0"
